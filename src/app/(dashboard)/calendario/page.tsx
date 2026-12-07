@@ -18,7 +18,12 @@ function shiftMonth(month: string, delta: number): string {
 
 function monthLabel(month: string): string {
   const [y, m] = month.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("es-AR", { month: "long", year: "numeric", timeZone: "UTC" });
+  const label = new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("es-AR", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
 export default async function CalendarPage({ searchParams }: PageProps<"/calendario">) {
@@ -45,7 +50,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold capitalize">Calendario · {monthLabel(month)}</h1>
+        <h1 className="text-2xl font-bold">Calendario · {monthLabel(month)}</h1>
         <div className="flex gap-2">
           <Link className="btn" href={`/calendario?mes=${shiftMonth(month, -1)}`}>
             ← Anterior

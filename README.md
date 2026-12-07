@@ -2,7 +2,8 @@
 
 Agentes de IA con aprobación humana para pequeños negocios. Primer usuario: Soluciones Digitales
 a Medida. Negocio de prueba: Thalía. El brief completo está en [`docs/brief.pdf`](docs/brief.pdf)
-y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md).
+y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md). El agente de Proyectos (Fase 1.5) está
+descrito en [`docs/brief-proyectos.md`](docs/brief-proyectos.md).
 
 **Estado:** Fase 0 (base) y Fase 1 (perfil + agente de contenido + bandeja) implementadas.
 
@@ -23,22 +24,46 @@ y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md).
    ```bash
    npm install
    ```
-2. Copiá `.env.example` como `.env.local` y completalo:
+2. Elegí una base MongoDB (ver [Base de datos](#base-de-datos-mongodb)).
+3. Copiá `.env.example` como `.env.local` y completalo:
    - `ANTHROPIC_API_KEY`: en platform.claude.com → API keys. Poné un límite de gasto mensual.
-   - `MONGODB_URI`: la cadena de conexión de tu cluster de Atlas (agregá tu IP en Network Access).
+   - `MONGODB_URI`: `mongodb://localhost:27017/copiloto` si usás Docker, o la cadena de Atlas.
    - `AUTH_SECRET`: `npx auth secret` (o `openssl rand -base64 32`).
    - `ADMIN_EMAIL`: tu email.
    - `ADMIN_PASSWORD_HASH`: generalo con `npm run hash-password -- "tu-contraseña"` y pegá la línea que imprime.
-3. Cargá los dos perfiles de partida (Soluciones Digitales a Medida y Thalía):
+4. Cargá los dos perfiles de partida (Soluciones Digitales a Medida y Thalía):
    ```bash
    npm run seed
    ```
    Los perfiles traen solo lo que dice el brief. Completá precios "desde", casos reales, web y
    contacto en **Perfil del negocio**: los agentes no inventan lo que no está cargado.
-4. Levantá el proyecto y entrá a http://localhost:3000:
+5. Levantá el proyecto y entrá a http://localhost:3000:
    ```bash
    npm run dev
    ```
+
+## Base de datos (MongoDB)
+
+**Opción A: local con Docker (para desarrollar).** Con Docker Desktop instalado:
+
+```bash
+docker compose up -d
+```
+
+Levanta MongoDB 8 en `mongodb://localhost:27017/copiloto` y guarda los datos en un volumen.
+Para apagarlo: `docker compose down` (los datos quedan; `docker compose down -v` los borra).
+
+**Opción B: MongoDB Atlas (gratis, necesaria para Vercel).**
+
+1. Entrá a cloud.mongodb.com, creá un proyecto "Copiloto" y un cluster **M0 (Free)**.
+   Región: la más cercana (por ejemplo, São Paulo).
+2. **Database Access** → Add New Database User: usuario y contraseña (sin caracteres raros como `@` o `/`, o codificalos en la URL).
+3. **Network Access** → Add IP Address: tu IP para probar desde tu compu, y `0.0.0.0/0` para que Vercel pueda conectarse.
+4. **Connect** → Drivers → copiá la cadena `mongodb+srv://...`, reemplazá `<password>` y agregá el nombre
+   de la base antes del `?`: `...mongodb.net/copiloto?retryWrites=true&w=majority`.
+5. Pegala en `MONGODB_URI` (en `.env.local` y en las variables de Vercel).
+
+Podés usar Docker para desarrollar y Atlas en producción: solo cambia `MONGODB_URI`.
 
 ## Comandos
 
@@ -50,6 +75,7 @@ y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md).
 | `npm test` | tests (Vitest, con el modelo simulado: no gastan API) |
 | `npm run seed` | crea los perfiles de partida si no existen |
 | `npm run hash-password -- "clave"` | genera el hash de la contraseña del admin |
+| `docker compose up -d` | MongoDB local |
 
 ## Deploy en Vercel
 

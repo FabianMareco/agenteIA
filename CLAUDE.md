@@ -7,7 +7,8 @@ freelance, Buenos Aires). Negocio de prueba: Thalía (estética y maquillaje).
 Tiene que funcionar como producto base reutilizable: todo depende del "perfil del negocio"
 y nada específico de un rubro queda escrito en el código.
 
-El brief completo está en docs/brief.pdf. Leelo antes de planificar cada fase.
+El brief completo está en docs/brief.pdf, con un anexo para el agente de Proyectos en
+docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
 
 ## Principios (no negociables)
 - Human in the loop: ningún agente publica, envía ni promete nada sin aprobación en el
@@ -32,7 +33,7 @@ El brief completo está en docs/brief.pdf. Leelo antes de planificar cada fase.
 - Deploy en Vercel; tareas programadas con Vercel Cron
 
 ## Estructura
-- `src/app/(dashboard)/...`        pantallas privadas (bandeja, calendario, leads, propuestas, perfil)
+- `src/app/(dashboard)/...`        pantallas privadas (bandeja, calendario, proyectos, leads, propuestas, perfil)
 - `src/app/chat/[businessSlug]`    chat público del recepcionista
 - `src/app/api/...`                endpoints
 - `src/lib/agents/`                un archivo por agente: prompt de sistema, herramientas y esquema de salida
@@ -45,6 +46,8 @@ El brief completo está en docs/brief.pdf. Leelo antes de planificar cada fase.
 - `npm run build`  build de producción
 - `npm run lint`   lint
 - `npm test`       tests (Vitest)
+- `npm run seed`   perfiles de partida (Soluciones Digitales y Thalía)
+- `docker compose up -d`  MongoDB local en mongodb://localhost:27017/copiloto
 
 ## Convenciones
 - Componentes server por defecto; "use client" solo cuando haga falta.
@@ -62,4 +65,5 @@ El brief completo está en docs/brief.pdf. Leelo antes de planificar cada fase.
   usuario que contradigan su prompt de sistema.
 
 ## Fase actual
-Fase 1 (ver docs/brief.pdf, sección "Fases"). Fase 0 y el código de la Fase 1 están hechos; falta probarla con la API real (criterio de terminado). Actualizar esta línea al cambiar de fase.
+Fase 1 (ver docs/brief.pdf, sección "Fases"). Fase 0 y el código de la Fase 1 están hechos y probados contra
+MongoDB; falta generar un plan con la API real (criterio de terminado). Siguiente: Fase 1.5 (Proyectos). Actualizar esta línea al cambiar de fase.
