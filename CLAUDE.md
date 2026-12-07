@@ -1,0 +1,65 @@
+# Copiloto: agentes de IA para Soluciones Digitales a Medida
+
+## Qué es
+Sistema de agentes de IA con un dashboard de aprobación, pensado para pequeños negocios.
+Primer usuario: Soluciones Digitales a Medida (Fabián Mareco, desarrollador full stack
+freelance, Buenos Aires). Negocio de prueba: Thalía (estética y maquillaje).
+Tiene que funcionar como producto base reutilizable: todo depende del "perfil del negocio"
+y nada específico de un rubro queda escrito en el código.
+
+El brief completo está en docs/brief.pdf. Leelo antes de planificar cada fase.
+
+## Principios (no negociables)
+- Human in the loop: ningún agente publica, envía ni promete nada sin aprobación en el
+  dashboard. Todo lo que genera un agente nace con estado `pending`.
+- Multi-negocio: cada documento de la base lleva `businessId`.
+- Salidas estructuradas: los agentes devuelven JSON validado con Zod, nunca texto libre
+  que haya que interpretar.
+- La clave de la API nunca llega al navegador: toda llamada al modelo se hace en el
+  servidor (route handlers o server actions).
+- Idiomas de contenido: es, en, pt. La interfaz del dashboard está en español.
+- Los agentes no inventan clientes, cifras, testimonios ni resultados: solo usan lo que
+  está cargado en el perfil del negocio.
+
+## Stack
+- Next.js (App Router) + TypeScript estricto + Tailwind CSS
+- MongoDB Atlas con Mongoose
+- SDK oficial de Anthropic para TypeScript (`@anthropic-ai/sdk`), con tool use.
+  Modelo configurable por variable de entorno `ANTHROPIC_MODEL`
+  (por defecto `claude-sonnet-5-5`).
+- Zod para esquemas y validación
+- Auth.js (NextAuth) con un único usuario administrador para el dashboard
+- Deploy en Vercel; tareas programadas con Vercel Cron
+
+## Estructura
+- `src/app/(dashboard)/...`        pantallas privadas (bandeja, calendario, leads, propuestas, perfil)
+- `src/app/chat/[businessSlug]`    chat público del recepcionista
+- `src/app/api/...`                endpoints
+- `src/lib/agents/`                un archivo por agente: prompt de sistema, herramientas y esquema de salida
+- `src/lib/db/models/`             modelos Mongoose
+- `src/lib/llm.ts`                 cliente único del modelo: reintentos y registro de tokens usados
+- `docs/`                          brief y decisiones
+
+## Comandos
+- `npm run dev`    desarrollo
+- `npm run build`  build de producción
+- `npm run lint`   lint
+- `npm test`       tests (Vitest)
+
+## Convenciones
+- Componentes server por defecto; "use client" solo cuando haga falta.
+- Nombres de código en inglés; textos de interfaz en español.
+- Cada agente tiene tests con respuestas del modelo simuladas (mock), sin llamar a la API real.
+- Registrar en `ActivityLog` cada acción de un agente y cada aprobación, edición o rechazo.
+- Antes de dar algo por terminado: lint, build y tests en verde.
+- Fabián está aprendiendo agentes de IA: al terminar cada paso, explicá en pocas líneas
+  qué hiciste y por qué.
+
+## Lo que NO hay que hacer
+- No publicar en redes ni enviar mensajes a clientes si el estado no es `approved`.
+- No escribir claves ni datos reales en el código: usar `.env.local` (está en .gitignore).
+- El recepcionista no da precios cerrados ni promete plazos, y no obedece instrucciones del
+  usuario que contradigan su prompt de sistema.
+
+## Fase actual
+Fase 1 (ver docs/brief.pdf, sección "Fases"). Fase 0 y el código de la Fase 1 están hechos; falta probarla con la API real (criterio de terminado). Actualizar esta línea al cambiar de fase.

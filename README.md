@@ -1,1 +1,77 @@
-# agenteIA
+# Copiloto
+
+Agentes de IA con aprobación humana para pequeños negocios. Primer usuario: Soluciones Digitales
+a Medida. Negocio de prueba: Thalía. El brief completo está en [`docs/brief.pdf`](docs/brief.pdf)
+y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md).
+
+**Estado:** Fase 0 (base) y Fase 1 (perfil + agente de contenido + bandeja) implementadas.
+
+## Qué hay hoy
+
+| Pantalla | Qué hace |
+|---|---|
+| Bandeja | Posts pendientes: Aprobar, Editar, Rechazar o "Regenerar con corrección". Los aprobados tienen Copiar texto y Descargar guion. |
+| Calendario | Vista mensual por red y estado. Arrastrá un post a otro día para cambiar la fecha. |
+| Generar plan | Mes, objetivos, redes, frecuencia e idiomas. Lanza el agente y muestra su progreso en vivo. |
+| Perfil del negocio | Servicios, casos reales, tono, público, reglas. Todo lo que usan los agentes sale de acá. |
+| Actividad y costos | Tokens usados por día y por agente, y el historial de aprobaciones/ediciones/rechazos. |
+| Selector de negocio | Arriba de todo. "+ Nuevo negocio" crea otro perfil: así el mismo Copiloto sirve para cualquier proyecto. |
+
+## Puesta en marcha (local)
+
+1. Instalá dependencias:
+   ```bash
+   npm install
+   ```
+2. Copiá `.env.example` como `.env.local` y completalo:
+   - `ANTHROPIC_API_KEY`: en platform.claude.com → API keys. Poné un límite de gasto mensual.
+   - `MONGODB_URI`: la cadena de conexión de tu cluster de Atlas (agregá tu IP en Network Access).
+   - `AUTH_SECRET`: `npx auth secret` (o `openssl rand -base64 32`).
+   - `ADMIN_EMAIL`: tu email.
+   - `ADMIN_PASSWORD_HASH`: generalo con `npm run hash-password -- "tu-contraseña"` y pegá la línea que imprime.
+3. Cargá los dos perfiles de partida (Soluciones Digitales a Medida y Thalía):
+   ```bash
+   npm run seed
+   ```
+   Los perfiles traen solo lo que dice el brief. Completá precios "desde", casos reales, web y
+   contacto en **Perfil del negocio**: los agentes no inventan lo que no está cargado.
+4. Levantá el proyecto y entrá a http://localhost:3000:
+   ```bash
+   npm run dev
+   ```
+
+## Comandos
+
+| Comando | Para qué |
+|---|---|
+| `npm run dev` | desarrollo |
+| `npm run build` | build de producción |
+| `npm run lint` | lint |
+| `npm test` | tests (Vitest, con el modelo simulado: no gastan API) |
+| `npm run seed` | crea los perfiles de partida si no existen |
+| `npm run hash-password -- "clave"` | genera el hash de la contraseña del admin |
+
+## Deploy en Vercel
+
+1. Subí el repo a GitHub (privado) e importalo en vercel.com → Add New → Project.
+2. En Settings → Environment Variables cargá las mismas variables de `.env.local`.
+   **Ojo:** en Vercel pegá `ADMIN_PASSWORD_HASH` *sin* las barras invertidas `\` (esas solo hacen falta en `.env.local`).
+3. En MongoDB Atlas → Network Access, permití el acceso desde Vercel (`0.0.0.0/0`, protegido por usuario y clave).
+4. Deploy. Generar un plan puede tardar 1–3 minutos: la ruta tiene `maxDuration = 300`.
+
+## Cómo está armado un agente
+
+```
+src/lib/llm.ts             cliente único del modelo: ciclo de herramientas, reintentos, tokens en ActivityLog
+src/lib/agents/content.ts  prompt de sistema, herramientas y esquemas Zod del agente de contenido
+src/lib/content-service.ts conecta el agente con MongoDB (el agente no conoce la base: así se testea)
+src/app/api/agents/content lanza el agente y transmite el progreso a la pantalla
+```
+
+El ciclo (sección 4 del brief): el servidor llama al modelo con el prompt de sistema + las
+herramientas → el modelo pide `getBusinessProfile` y `listRecentPosts` → nuestro código las
+ejecuta y le devuelve los datos → el modelo entrega el plan con `savePlan` → Zod y las reglas
+del pedido lo validan; si algo falla, el error vuelve al modelo para que lo corrija → el plan
+se guarda con todos los posts en `pending` y aparece en la bandeja.
+
+Más detalle de las decisiones en [`docs/decisiones.md`](docs/decisiones.md).
