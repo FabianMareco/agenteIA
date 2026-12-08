@@ -14,6 +14,9 @@ const credentialsSchema = z.object({
  */
 export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "jwt" },
+  // Confiamos en el host del pedido (Vercel y `next start` local). Si desplegás detrás de otro
+  // proxy, configurá AUTH_URL con la URL pública.
+  trustHost: true,
   pages: { signIn: "/login" },
   providers: [
     Credentials({

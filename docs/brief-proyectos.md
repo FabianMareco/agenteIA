@@ -65,7 +65,7 @@ plantea como pregunta en vez de inventar una respuesta. La propuesta llega como 
 
 | Colección | Campos principales |
 |---|---|
-| Project | businessId, title, idea (texto original), problem, audience, goal, successCriteria[], firstDeliverable, assumptions[{text, validated}], risks[], hoursPerWeek, targetDate, milestones[{name, goal, startsAt, endsAt, deliverables[]}], status (idea \| pending \| active \| paused \| done \| archived), lastProgressAt |
+| Project | businessId, title, idea (texto original), problem, audience, goal, successCriteria[], firstDeliverable, assumptions[{text, validated}], risks[], hoursPerWeek, targetDate, milestones[{name, goal, startsAt, endsAt, deliverables[]}], status (idea \| planning \| pending \| active \| paused \| done \| archived), lastProgressAt |
 | Task | se suma `type: project_step`, `projectId`, `milestoneIndex`, `estimateHours`. Estados: pending (propuesta del agente) \| todo \| doing \| done \| skipped |
 
 ## Pantallas (se suma a la sección 8)

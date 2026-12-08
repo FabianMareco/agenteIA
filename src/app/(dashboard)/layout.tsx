@@ -9,6 +9,7 @@ const NAV = [
   { href: "/bandeja", label: "Bandeja" },
   { href: "/calendario", label: "Calendario" },
   { href: "/plan/nuevo", label: "Generar plan" },
+  { href: "/proyectos", label: "Proyectos" },
   { href: "/perfil", label: "Perfil del negocio" },
   { href: "/actividad", label: "Actividad y costos" },
 ];

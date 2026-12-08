@@ -9,6 +9,7 @@ interface Props {
   channels: Channel[];
   languages: Language[];
   defaultMonth: string;
+  defaultGoals?: string;
 }
 
 const TOOL_LABELS: Record<string, string> = {
@@ -32,9 +33,9 @@ function describe(event: ContentStreamEvent): string | null {
   }
 }
 
-export function PlanForm({ channels, languages, defaultMonth }: Props) {
+export function PlanForm({ channels, languages, defaultMonth, defaultGoals = "" }: Props) {
   const [month, setMonth] = useState(defaultMonth);
-  const [goals, setGoals] = useState("");
+  const [goals, setGoals] = useState(defaultGoals);
   const [pillars, setPillars] = useState("");
   const [selectedChannels, setSelectedChannels] = useState<Channel[]>(channels);
   const [selectedLanguages, setSelectedLanguages] = useState<Language[]>([languages[0] ?? "es"]);

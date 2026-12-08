@@ -45,3 +45,35 @@ export const STATUS_LABELS: Record<PostStatus, string> = {
   scheduled: "Programado",
   published: "Publicado",
 };
+
+export const PROJECT_STATUSES = ["idea", "planning", "pending", "active", "paused", "done", "archived"] as const;
+export type ProjectStatus = (typeof PROJECT_STATUSES)[number];
+
+export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
+  idea: "Idea",
+  planning: "Generando plan",
+  pending: "Plan pendiente",
+  active: "Activo",
+  paused: "Pausado",
+  done: "Terminado",
+  archived: "Archivado",
+};
+
+export const TASK_TYPES = ["follow_up", "publish", "review", "project_step"] as const;
+export type TaskType = (typeof TASK_TYPES)[number];
+
+// pending = propuesta de un agente, todavía sin aprobar.
+export const TASK_STATUSES = ["pending", "todo", "doing", "done", "skipped", "rejected"] as const;
+export type TaskStatus = (typeof TASK_STATUSES)[number];
+
+export const TASK_STATUS_LABELS: Record<TaskStatus, string> = {
+  pending: "Propuesta",
+  todo: "Por hacer",
+  doing: "En curso",
+  done: "Hecha",
+  skipped: "Salteada",
+  rejected: "Rechazada",
+};
+
+/** Días sin avances para considerar un proyecto "frenado". */
+export const STALLED_DAYS = 14;
