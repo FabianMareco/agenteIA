@@ -47,6 +47,8 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
 - `npm run lint`   lint
 - `npm test`       tests (Vitest)
 - `npm run seed`   perfiles de partida (Soluciones Digitales y Thalía)
+- `npm run seed:demo`  negocios ficticios de la demo pública
+- `npm run metrics -- <slug> [días]`  métricas para el caso de estudio
 - `docker compose up -d`  MongoDB local en mongodb://localhost:27017/copiloto
 
 ## Convenciones
@@ -65,6 +67,6 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
   usuario que contradigan su prompt de sistema.
 
 ## Fase actual
-Fases 0 a 4 hechas (Proyectos, Recepcionista, Propuestas/seguimiento/resumen, publicación en Instagram y LinkedIn)
-y probadas contra MongoDB con el modelo y las redes simulados; falta probarlas con la API de Claude y las apps reales
-de Meta/LinkedIn (docs/publicacion.md). Siguiente: Fase 5 (demo pública). Actualizar esta línea al cambiar de fase.
+Todas las fases del brief (0 a 5) están implementadas y probadas contra MongoDB con el modelo y las redes simulados.
+Pendiente: probar con la API real de Claude, configurar las apps de Meta/LinkedIn (docs/publicacion.md) y completar
+docs/caso-de-estudio.md con métricas reales. Actualizar esta línea con cada cambio importante.

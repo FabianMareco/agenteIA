@@ -25,3 +25,18 @@ export async function checkRateLimit(key: string, maxPerHour: number): Promise<b
   await RateLimit.create({ key });
   return true;
 }
+
+/**
+ * Tope diario global (por ejemplo, mensajes de la demo pública, para cuidar el gasto en IA).
+ * Incrementa y devuelve false si ya se llegó al tope del día.
+ */
+export async function checkDailyCap(key: string, maxPerDay: number, day = new Date().toISOString().slice(0, 10)): Promise<boolean> {
+  await connectDb();
+  const { DailyCounter } = await import("@/lib/db/models/DailyCounter");
+  const doc = await DailyCounter.findOneAndUpdate(
+    { key, day },
+    { $inc: { count: 1 }, $setOnInsert: { createdAt: new Date() } },
+    { upsert: true, returnDocument: "after" },
+  );
+  return doc.count <= maxPerDay;
+}

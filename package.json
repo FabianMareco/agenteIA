@@ -10,7 +10,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "seed": "tsx --env-file=.env.local scripts/seed.ts",
-    "hash-password": "tsx scripts/hash-password.ts"
+    "hash-password": "tsx scripts/hash-password.ts",
+    "seed:demo": "tsx --env-file=.env.local scripts/seed-demo.ts",
+    "metrics": "tsx --env-file=.env.local scripts/metrics.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

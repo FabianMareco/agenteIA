@@ -81,3 +81,14 @@ Registro corto de por qué el código está como está. Sumá una entrada cada v
 - **Versiones de API en variables** (`META_GRAPH_VERSION`, `LINKEDIN_API_VERSION`): cambian seguido y
   no tienen que obligar a tocar código. Los endpoints se escribieron sin poder consultar la
   documentación oficial desde el entorno de desarrollo: verificarlos antes del primer uso real.
+
+## Fase 5 (Demo pública)
+
+- **Demo = negocios con `isDemo: true`.** Las páginas `/demo` solo consultan esos negocios (un slug
+  real da 404). El seed de la demo borra y recrea solo datos de negocios demo.
+- **Privacidad en la demo.** Si alguien escribe de verdad en el chat de un negocio demo, su contacto
+  se guarda (lo ve el admin) pero nunca se muestra en `/demo`: ahí solo aparecen los del seed.
+- **Gasto acotado.** Chat demo: 10 mensajes por hora por IP y un tope diario global
+  (`DEMO_DAILY_LIMIT`). Los crons ignoran los negocios demo y no se pueden conectar redes.
+- **Sin precios de modelo en el código.** El script de métricas calcula costos solo si cargás los
+  precios por variable de entorno, porque cambian.

@@ -5,7 +5,7 @@ a Medida. Negocio de prueba: Thalía. El brief completo está en [`docs/brief.pd
 y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md). El agente de Proyectos (Fase 1.5) está
 descrito en [`docs/brief-proyectos.md`](docs/brief-proyectos.md).
 
-**Estado:** Fases 0, 1, 1.5 (Proyectos), 2 (Recepcionista) 3 (Propuestas, seguimiento y resumen semanal) y 4 (publicación automática en Instagram y LinkedIn) implementadas.
+**Estado:** todas las fases del brief implementadas (0 a 5). Falta probarlas con la API de Claude y las apps reales de Meta y LinkedIn.
 
 ## Qué hay hoy
 
@@ -80,6 +80,8 @@ Podés usar Docker para desarrollar y Atlas en producción: solo cambia `MONGODB
 | `npm run build` | build de producción |
 | `npm run lint` | lint |
 | `npm test` | tests (Vitest, con el modelo simulado: no gastan API) |
+| `npm run seed:demo` | negocios ficticios de la demo pública (`/demo`) |
+| `npm run metrics -- <slug> [días]` | métricas para el caso de estudio |
 | `npm run seed` | crea los perfiles de partida si no existen |
 | `npm run hash-password -- "clave"` | genera el hash de la contraseña del admin |
 | `docker compose up -d` | MongoDB local |
@@ -100,6 +102,18 @@ Para sumarlo a cualquier web, pegá antes de `</body>`:
 
 Si configurás `RESEND_API_KEY`, te llega un email cuando hay un diagnóstico nuevo o alguien pide
 hablar con una persona.
+
+## Demo pública y caso de estudio (Fase 5)
+
+- `npm run seed:demo` crea (o reinicia) tres negocios **ficticios**: estudio de desarrollo, estética y
+  almacén. Nunca toca negocios reales.
+- `/demo` es pública y de solo lectura: muestra contenido, contactos con diagnóstico, propuestas,
+  proyectos y perfil. Solo lee negocios marcados como demo, y de los contactos solo los del seed.
+- El chat de los negocios demo (`/chat/demo-estetica`, etc.) funciona con límites más estrictos:
+  10 mensajes por hora por persona y `DEMO_DAILY_LIMIT` mensajes por día en total. No manda emails,
+  no genera seguimientos ni resúmenes y no se puede conectar a redes.
+- Caso de estudio: plantilla en [`docs/caso-de-estudio.md`](docs/caso-de-estudio.md),
+  métricas con `npm run metrics -- <slug> 30` y capturas con `node scripts/screenshots.mjs`.
 
 ## Publicación automática (Fase 4)
 

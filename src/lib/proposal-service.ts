@@ -140,7 +140,7 @@ export async function generateProposal(
     const updated = await Proposal.findOneAndUpdate(
       { _id: options.proposalId, businessId, status: { $in: ["pending", "approved", "rejected"] } },
       data,
-      { new: true },
+      { returnDocument: "after" },
     );
     if (!updated) throw new Error("Propuesta no encontrada o ya enviada");
     id = String(updated._id);

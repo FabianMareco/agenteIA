@@ -36,7 +36,7 @@ export async function saveProfileAction(
 
   let id: string;
   if (businessId) {
-    const updated = await Business.findByIdAndUpdate(businessId, profile, { new: true });
+    const updated = await Business.findByIdAndUpdate(businessId, profile, { returnDocument: "after" });
     if (!updated) return { ok: false, errors: ["El negocio no existe"] };
     id = String(updated._id);
   } else {

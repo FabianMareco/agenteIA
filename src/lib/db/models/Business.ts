@@ -43,6 +43,8 @@ const businessSchema = new Schema(
       instagram: { type: String, default: "" },
     },
     rules: { type: [String], default: [] },
+    // Perfiles ficticios de la demo pública (Fase 5): solo lectura, sin publicar ni enviar nada.
+    isDemo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true },
 );

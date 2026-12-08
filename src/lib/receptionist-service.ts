@@ -29,6 +29,8 @@ export interface PublicBusiness {
   slug: string;
   ownerName: string;
   languages: Language[];
+  /** Negocio ficticio de la demo: no manda emails y tiene límites más estrictos. */
+  isDemo: boolean;
   profile: BusinessProfile;
 }
 
@@ -44,6 +46,7 @@ export async function getPublicBusiness(slug: string): Promise<PublicBusiness | 
     slug: profile.slug,
     ownerName: profile.ownerName,
     languages: profile.languages,
+    isDemo: Boolean(doc.isDemo),
     profile,
   };
 }
@@ -184,6 +187,7 @@ async function saveDiagnosisForConversation(business: PublicBusiness, conversati
     await conversation.save();
   }
   await logActivity({ businessId: business.id, actor: "agent", actorName: AGENT_NAME, action: "diagnosis_saved", targetId: diagnosisId });
+  if (business.isDemo) return;
   const lead = await Lead.findById(conversation.leadId).lean();
   await sendAdminEmail(
     `Nuevo diagnóstico en ${business.name}: ${lead?.name ?? "contacto"}`,
@@ -194,6 +198,7 @@ async function saveDiagnosisForConversation(business: PublicBusiness, conversati
 async function requestHandoff(business: PublicBusiness, conversationId: string, reason: string) {
   await Conversation.updateOne({ _id: conversationId }, { status: "handoff", handoffReason: reason });
   await logActivity({ businessId: business.id, actor: "agent", actorName: AGENT_NAME, action: "handoff_requested", targetId: conversationId, details: reason.slice(0, 300) });
+  if (business.isDemo) return;
   await sendAdminEmail(
     `${business.name}: alguien pide hablar con una persona`,
     `Motivo: ${reason}\n\nConversación: ${appUrl(`/contactos?conversacion=${conversationId}`)}`,

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { LANGUAGES } from "@/lib/constants";
-import { checkRateLimit, clientIp, hashIp } from "@/lib/rate-limit";
+import { checkDailyCap, checkRateLimit, clientIp, hashIp } from "@/lib/rate-limit";
 import { ChatError, getPublicBusiness, handleChatMessage, type ChatStreamEvent } from "@/lib/receptionist-service";
 import { MAX_MESSAGE_LENGTH } from "@/lib/agents/receptionist";
 
@@ -8,6 +8,9 @@ export const maxDuration = 60;
 
 // Límites del chat público (por IP, por hora).
 const MAX_MESSAGES_PER_HOUR = 40;
+// Demo pública: menos mensajes por persona y un tope diario total para cuidar el gasto.
+const DEMO_MESSAGES_PER_HOUR = 10;
+const DEMO_DAILY_LIMIT = Number(process.env.DEMO_DAILY_LIMIT) || 200;
 
 const bodySchema = z.object({
   conversationId: z.string().nullable().default(null),
@@ -27,8 +30,12 @@ export async function POST(request: Request, { params }: RouteContext<"/api/chat
   }
 
   const ipHash = hashIp(clientIp(request));
-  if (!(await checkRateLimit(`chat:${ipHash}`, MAX_MESSAGES_PER_HOUR))) {
+  const perHour = business.isDemo ? DEMO_MESSAGES_PER_HOUR : MAX_MESSAGES_PER_HOUR;
+  if (!(await checkRateLimit(`chat:${ipHash}`, perHour))) {
     return Response.json({ error: "Demasiados mensajes. Probá de nuevo en un rato." }, { status: 429 });
+  }
+  if (business.isDemo && !(await checkDailyCap("demo-chat", DEMO_DAILY_LIMIT))) {
+    return Response.json({ error: "La demo llegó a su límite de hoy. Probá mañana." }, { status: 429 });
   }
 
   const encoder = new TextEncoder();

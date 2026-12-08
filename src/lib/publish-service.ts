@@ -4,6 +4,7 @@ import { z } from "zod";
 import { connectDb } from "@/lib/db/connect";
 import { Post } from "@/lib/db/models/Post";
 import { SocialAccount } from "@/lib/db/models/SocialAccount";
+import { Business } from "@/lib/db/models/Business";
 import { logActivity } from "@/lib/activity";
 import { decrypt, encrypt } from "@/lib/crypto";
 import { appUrl, sendAdminEmail } from "@/lib/email";
@@ -55,6 +56,7 @@ export async function listConnections(businessId: string): Promise<ConnectionVie
 
 export async function saveConnection(businessId: string, network: SocialNetwork, token: TokenResult) {
   await connectDb();
+  if (await Business.exists({ _id: businessId, isDemo: true })) throw new Error("Los negocios de la demo no se conectan a redes");
   await SocialAccount.findOneAndUpdate(
     { businessId, network },
     {
@@ -107,6 +109,7 @@ export async function schedulePost(businessId: string, postId: string, localDate
   }
   if (when.getTime() < now.getTime() - 60_000) return "La hora ya pasó";
   await connectDb();
+  if (await Business.exists({ _id: businessId, isDemo: true })) return "Los negocios de la demo no publican en redes.";
   const post = await Post.findOne({ _id: postId, businessId });
   if (!post) return "Post no encontrado";
   if (post.status !== "approved" && post.status !== "scheduled") return "Solo se programan posts aprobados";
@@ -161,7 +164,7 @@ export async function publishPost(postId: string, now = new Date(), publishers: 
       $or: [{ publishLockedAt: null }, { publishLockedAt: { $lt: new Date(now.getTime() - 10 * 60_000) } }],
     },
     { publishLockedAt: now },
-    { new: true },
+    { returnDocument: "after" },
   );
   if (!post) return "El post no está programado o ya se está publicando";
   const businessId = String(post.businessId);

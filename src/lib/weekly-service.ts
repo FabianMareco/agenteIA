@@ -121,7 +121,7 @@ export async function runWeeklySummary(businessId: string, options: { today?: st
   const doc = await WeeklySummary.findOneAndUpdate(
     { businessId, weekStart: snapshot.weekStart },
     { ...summary, stats: snapshot },
-    { upsert: true, new: true },
+    { upsert: true, returnDocument: "after" },
   );
   if (options.email !== false) {
     const sent = await sendAdminEmail(
@@ -137,7 +137,8 @@ export async function runWeeklySummary(businessId: string, options: { today?: st
 /** Recorre todos los negocios (los errores de uno no frenan a los demás). */
 export async function forEachBusiness(fn: (businessId: string) => Promise<unknown>) {
   await connectDb();
-  const businesses = await Business.find({}, { _id: 1 }).lean();
+  // Los negocios de la demo no generan seguimientos ni resúmenes (no gastan IA ni mandan emails).
+  const businesses = await Business.find({ isDemo: { $ne: true } }, { _id: 1 }).lean();
   const results: { businessId: string; ok: boolean; value?: unknown; error?: string }[] = [];
   for (const b of businesses) {
     const businessId = String(b._id);
