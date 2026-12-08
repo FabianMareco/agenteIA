@@ -65,6 +65,6 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
   usuario que contradigan su prompt de sistema.
 
 ## Fase actual
-Fases 0, 1, 1.5 (Proyectos), 2 (Recepcionista) y 3 (propuestas, seguimientos, resumen semanal) hechas y probadas
-contra MongoDB con el modelo simulado; falta probarlas con la API real. Siguiente: Fase 4 (publicación automática).
-Actualizar esta línea al cambiar de fase.
+Fases 0 a 4 hechas (Proyectos, Recepcionista, Propuestas/seguimiento/resumen, publicación en Instagram y LinkedIn)
+y probadas contra MongoDB con el modelo y las redes simulados; falta probarlas con la API de Claude y las apps reales
+de Meta/LinkedIn (docs/publicacion.md). Siguiente: Fase 5 (demo pública). Actualizar esta línea al cambiar de fase.

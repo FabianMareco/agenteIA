@@ -14,6 +14,7 @@ const NAV = [
   { href: "/propuestas", label: "Propuestas" },
   { href: "/resumen", label: "Resumen semanal" },
   { href: "/perfil", label: "Perfil del negocio" },
+  { href: "/conexiones", label: "Redes conectadas" },
   { href: "/actividad", label: "Actividad y costos" },
 ];
 

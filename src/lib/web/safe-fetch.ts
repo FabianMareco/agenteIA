@@ -14,6 +14,7 @@ import net from "node:net";
  */
 
 const MAX_BYTES = 1_000_000;
+const TEXT_TYPES = /text\/html|text\/plain|application\/xhtml/;
 const TIMEOUT_MS = 10_000;
 const MAX_REDIRECTS = 3;
 
@@ -91,7 +92,14 @@ const safeLookup: net.LookupFunction = (hostname, options, callback) => {
   });
 };
 
-function requestOnce(url: URL): Promise<{ status: number; location?: string; contentType: string; body: string }> {
+interface RawResponse {
+  status: number;
+  location?: string;
+  contentType: string;
+  body: Buffer;
+}
+
+function requestOnce(url: URL, allowed: RegExp, maxBytes: number, truncate: boolean): Promise<RawResponse> {
   return new Promise((resolve, reject) => {
     const lib = url.protocol === "https:" ? https : http;
     const req = lib.request(
@@ -107,9 +115,9 @@ function requestOnce(url: URL): Promise<{ status: number; location?: string; con
         const contentType = String(res.headers["content-type"] ?? "");
         if (status >= 300 && status < 400) {
           res.resume();
-          return resolve({ status, location: res.headers.location, contentType, body: "" });
+          return resolve({ status, location: res.headers.location, contentType, body: Buffer.alloc(0) });
         }
-        if (!/text\/html|text\/plain|application\/xhtml/.test(contentType)) {
+        if (!allowed.test(contentType)) {
           res.destroy();
           return reject(new FetchBlockedError(`Tipo de contenido no soportado: ${contentType || "desconocido"}`));
         }
@@ -117,14 +125,15 @@ function requestOnce(url: URL): Promise<{ status: number; location?: string; con
         const chunks: Buffer[] = [];
         res.on("data", (chunk: Buffer) => {
           size += chunk.length;
-          if (size > MAX_BYTES) {
+          if (size > maxBytes) {
             res.destroy();
-            resolve({ status, contentType, body: Buffer.concat(chunks).toString("utf8") });
+            if (truncate) resolve({ status, contentType, body: Buffer.concat(chunks) });
+            else reject(new FetchBlockedError("El archivo es demasiado grande"));
             return;
           }
           chunks.push(chunk);
         });
-        res.on("end", () => resolve({ status, contentType, body: Buffer.concat(chunks).toString("utf8") }));
+        res.on("end", () => resolve({ status, contentType, body: Buffer.concat(chunks) }));
         res.on("error", reject);
       },
     );
@@ -134,17 +143,28 @@ function requestOnce(url: URL): Promise<{ status: number; location?: string; con
   });
 }
 
-export async function safeFetchText(raw: string): Promise<{ url: string; html: string }> {
+async function safeRequest(raw: string, allowed: RegExp, maxBytes: number, truncate: boolean) {
   let url = checkUrl(raw);
   for (let i = 0; i <= MAX_REDIRECTS; i++) {
-    const res = await requestOnce(url);
+    const res = await requestOnce(url, allowed, maxBytes, truncate);
     if (res.status >= 300 && res.status < 400) {
       if (!res.location) throw new Error("Redirección sin destino");
       url = checkUrl(new URL(res.location, url).toString());
       continue;
     }
-    if (res.status >= 400) throw new Error(`La página respondió ${res.status}`);
-    return { url: url.toString(), html: res.body };
+    if (res.status >= 400) throw new Error(`La dirección respondió ${res.status}`);
+    return { url: url.toString(), res };
   }
   throw new FetchBlockedError("Demasiadas redirecciones");
+}
+
+export async function safeFetchText(raw: string): Promise<{ url: string; html: string }> {
+  const { url, res } = await safeRequest(raw, TEXT_TYPES, MAX_BYTES, true);
+  return { url, html: res.body.toString("utf8") };
+}
+
+/** Descarga una imagen pública (para subirla a LinkedIn). Máximo 8 MB. */
+export async function safeFetchImage(raw: string): Promise<{ body: Uint8Array; contentType: string }> {
+  const { res } = await safeRequest(raw, /^image\/(jpeg|png|gif|webp)/, 8_000_000, false);
+  return { body: new Uint8Array(res.body), contentType: res.contentType.split(";")[0] };
 }

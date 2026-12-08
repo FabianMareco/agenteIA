@@ -20,9 +20,17 @@ export interface PostView {
   status: PostStatus;
   feedback: string;
   editedByAdmin: boolean;
+  mediaUrls: string[];
+  /** Hora programada, en hora local ("2027-01-05T10:30"). */
+  scheduledAt: string;
+  publishedAt: string;
+  externalUrl: string;
+  publishError: string;
   /** Cambia en cada guardado: sirve como key para refrescar componentes. */
   version: string;
 }
+
+import { dateToZoned } from "@/lib/dates";
 
 export function toPostView(doc: Record<string, unknown> & { _id: unknown; planId: unknown }): PostView {
   const d = doc as unknown as Omit<PostView, "id" | "planId">;
@@ -44,6 +52,11 @@ export function toPostView(doc: Record<string, unknown> & { _id: unknown; planId
     status: d.status,
     feedback: d.feedback ?? "",
     editedByAdmin: Boolean(d.editedByAdmin),
+    mediaUrls: [...((doc.mediaUrls as string[] | undefined) ?? [])],
+    scheduledAt: doc.scheduledAt instanceof Date ? dateToZoned(doc.scheduledAt) : "",
+    publishedAt: doc.publishedAt instanceof Date ? dateToZoned(doc.publishedAt) : "",
+    externalUrl: (doc.externalUrl as string | undefined) ?? "",
+    publishError: (doc.publishError as string | undefined) ?? "",
     version: doc.updatedAt instanceof Date ? doc.updatedAt.toISOString() : String(doc.updatedAt ?? ""),
   };
 }

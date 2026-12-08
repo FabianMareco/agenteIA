@@ -22,6 +22,17 @@ const postSchema = new Schema(
     status: { type: String, enum: POST_STATUSES, default: "pending", index: true },
     feedback: { type: String, default: "" },
     editedByAdmin: { type: Boolean, default: false },
+    // Publicación (Fase 4). Las imágenes/videos tienen que estar en una URL pública.
+    mediaUrls: { type: [String], default: [] },
+    scheduledAt: { type: Date, index: true },
+    publishedAt: { type: Date },
+    externalId: { type: String, default: "" },
+    externalUrl: { type: String, default: "" },
+    publishAttempts: { type: Number, default: 0 },
+    nextAttemptAt: { type: Date },
+    publishError: { type: String, default: "" },
+    // Evita que dos ejecuciones del cron publiquen el mismo post.
+    publishLockedAt: { type: Date },
   },
   { timestamps: true },
 );

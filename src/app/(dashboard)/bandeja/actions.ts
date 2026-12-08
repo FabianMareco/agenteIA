@@ -9,6 +9,8 @@ import { getCurrentBusiness } from "@/lib/business";
 import { logActivity } from "@/lib/activity";
 import { postDraftSchema, regeneratePost } from "@/lib/agents/content";
 import { toPostView } from "@/lib/posts";
+import { publishPost, schedulePost, setPostMedia, unschedulePost } from "@/lib/publish-service";
+import { dateToZoned, zonedToDate } from "@/lib/dates";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
@@ -59,6 +61,9 @@ export async function rejectPostAction(postId: string, feedback: string): Promis
 export async function reopenPostAction(postId: string): Promise<ActionResult> {
   const owned = await loadOwnedPost(postId);
   if (!owned) return { ok: false, error: "Post no encontrado" };
+  if (owned.post.status !== "approved" && owned.post.status !== "rejected") {
+    return { ok: false, error: "Solo se reabren posts aprobados o rechazados" };
+  }
   owned.post.status = "pending";
   await owned.post.save();
   await logActivity({ businessId: owned.business.id, actor: "admin", actorName: "admin", action: "post_reopened", targetId: postId });
@@ -93,8 +98,13 @@ export async function movePostAction(postId: string, date: string): Promise<Acti
   const owned = await loadOwnedPost(postId);
   if (!owned) return { ok: false, error: "Post no encontrado" };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { ok: false, error: "Fecha inválida" };
+  if (owned.post.status === "published") return { ok: false, error: "El post ya está publicado" };
   const previous = owned.post.date;
   owned.post.date = date;
+  // Si estaba programado, mantiene la hora y cambia el día.
+  if (owned.post.status === "scheduled" && owned.post.scheduledAt) {
+    owned.post.scheduledAt = zonedToDate(`${date}T${dateToZoned(owned.post.scheduledAt).slice(11)}`);
+  }
   await owned.post.save();
   await logActivity({
     businessId: owned.business.id,
@@ -139,4 +149,44 @@ export async function regeneratePostAction(postId: string, correction: string): 
     console.error("Error regenerando post", error);
     return { ok: false, error: error instanceof Error ? error.message : "No se pudo regenerar" };
   }
+}
+
+// ---------- Publicación (Fase 4) ----------
+
+async function ownedBusinessId(postId: string): Promise<string | null> {
+  const owned = await loadOwnedPost(postId);
+  return owned ? owned.business.id : null;
+}
+
+function result(error: string | null): ActionResult {
+  refresh();
+  return error ? { ok: false, error } : { ok: true };
+}
+
+export async function setPostMediaAction(postId: string, urls: string[]): Promise<ActionResult> {
+  const businessId = await ownedBusinessId(postId);
+  if (!businessId) return { ok: false, error: "Post no encontrado" };
+  return result(await setPostMedia(businessId, postId, urls));
+}
+
+export async function schedulePostAction(postId: string, localDateTime: string): Promise<ActionResult> {
+  const businessId = await ownedBusinessId(postId);
+  if (!businessId) return { ok: false, error: "Post no encontrado" };
+  return result(await schedulePost(businessId, postId, localDateTime));
+}
+
+export async function unschedulePostAction(postId: string): Promise<ActionResult> {
+  const businessId = await ownedBusinessId(postId);
+  if (!businessId) return { ok: false, error: "Post no encontrado" };
+  return result(await unschedulePost(businessId, postId));
+}
+
+/** "Publicar ahora": lo programa para este momento y lo publica en el acto. */
+export async function publishNowAction(postId: string): Promise<ActionResult> {
+  const businessId = await ownedBusinessId(postId);
+  if (!businessId) return { ok: false, error: "Post no encontrado" };
+  const now = new Date();
+  const error = await schedulePost(businessId, postId, dateToZoned(now), now);
+  if (error) return result(error);
+  return result(await publishPost(postId, now));
 }

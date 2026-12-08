@@ -61,3 +61,23 @@ Registro corto de por qué el código está como está. Sumá una entrada cada v
   modelo falla, se arma un resumen solo con números. Una semana sin movimiento no llama al modelo.
 - **Crons protegidos.** Vercel manda `Authorization: Bearer CRON_SECRET`; sin secreto configurado los
   endpoints responden 401. La comparación es de tiempo constante.
+
+## Fase 4 (Publicación automática)
+
+- **Solo `scheduled` se publica, y a `scheduled` solo se llega desde `approved`.** "Publicar ahora" es
+  programar para este momento y publicar en el acto: pasa por el mismo control.
+- **Tokens cifrados con AES-256-GCM** (`TOKEN_ENCRYPTION_KEY`), nunca se mandan al navegador. El
+  `state` de OAuth va firmado (HMAC con `AUTH_SECRET`) y guardado en una cookie httpOnly.
+- **Candado por post.** El cron toma cada post con un `findOneAndUpdate` atómico (`publishLockedAt`):
+  dos ejecuciones simultáneas no publican dos veces.
+- **Reintentos acotados.** Errores temporales (429, 5xx, red) se reintentan a los 15 y 30 minutos.
+  Al tercer fallo, o ante un error definitivo, el post vuelve a "Aprobado" con el error visible y un
+  email: nada queda programado en el limbo.
+- **Vencimientos.** Instagram se renueva solo (faltando 10 días). LinkedIn no da refresh token a apps
+  comunes: se avisa por email 7 días antes para reconectar.
+- **Medios por URL pública.** Instagram exige imagen o video; para no sumar un servicio de
+  almacenamiento, se pega una URL https. Para LinkedIn la imagen se descarga con la misma protección
+  SSRF que la importación del perfil.
+- **Versiones de API en variables** (`META_GRAPH_VERSION`, `LINKEDIN_API_VERSION`): cambian seguido y
+  no tienen que obligar a tocar código. Los endpoints se escribieron sin poder consultar la
+  documentación oficial desde el entorno de desarrollo: verificarlos antes del primer uso real.

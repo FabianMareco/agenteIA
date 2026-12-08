@@ -11,6 +11,7 @@ import {
   updatePostAction,
   type ActionResult,
 } from "@/app/(dashboard)/bandeja/actions";
+import { PublishPanel } from "./publish-panel";
 
 const STATUS_STYLES: Record<PostView["status"], string> = {
   pending: "bg-amber-100 text-amber-800",
@@ -185,6 +186,8 @@ export function PostCard({ post }: { post: PostView }) {
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 
+      {mode === "view" && <PublishPanel post={post} />}
+
       <footer className="flex flex-wrap gap-2">
         {mode === "view" && post.status === "pending" && (
           <>
@@ -202,9 +205,9 @@ export function PostCard({ post }: { post: PostView }) {
             </button>
           </>
         )}
-        {mode === "view" && post.status === "approved" && (
+        {mode === "view" && ["approved", "scheduled", "published"].includes(post.status) && (
           <>
-            {/* Fase 1: publicación manual. Solo se exporta lo aprobado. */}
+            {/* Exportación manual (TikTok o si preferís publicar a mano). Solo lo aprobado. */}
             <button className="btn-primary py-1.5" onClick={copy}>
               {copied ? "¡Copiado!" : "Copiar texto"}
             </button>

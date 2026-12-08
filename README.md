@@ -5,7 +5,7 @@ a Medida. Negocio de prueba: Thalía. El brief completo está en [`docs/brief.pd
 y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md). El agente de Proyectos (Fase 1.5) está
 descrito en [`docs/brief-proyectos.md`](docs/brief-proyectos.md).
 
-**Estado:** Fases 0, 1, 1.5 (Proyectos), 2 (Recepcionista) y 3 (Propuestas, seguimiento y resumen semanal) implementadas.
+**Estado:** Fases 0, 1, 1.5 (Proyectos), 2 (Recepcionista) 3 (Propuestas, seguimiento y resumen semanal) y 4 (publicación automática en Instagram y LinkedIn) implementadas.
 
 ## Qué hay hoy
 
@@ -20,6 +20,7 @@ descrito en [`docs/brief-proyectos.md`](docs/brief-proyectos.md).
 | Propuestas | Desde un diagnóstico aprobado: el agente arma problema, solución, alcance, etapas, precio en USD y condiciones. Editás, aprobás, exportás a PDF y marcás enviada/ganada/perdida. |
 | Bandeja → Seguimientos | Si una propuesta enviada lleva 7 días sin respuesta, aparece un borrador de mensaje para mandar vos. |
 | Resumen semanal | Cada lunes: lo publicado, contactos nuevos, propuestas abiertas, proyectos frenados y prioridades. También por email. |
+| Redes conectadas | Conectá Instagram y LinkedIn (OAuth). Los tokens se guardan cifrados. Desde la tarjeta de un post aprobado: cargar imagen, Programar o Publicar ahora. |
 | Perfil del negocio | Servicios, casos reales, tono, público, reglas. Todo lo que usan los agentes sale de acá. "Importar desde la web" propone datos leyendo tu sitio; vos elegís qué aplicar. |
 | Actividad y costos | Tokens usados por día y por agente, y el historial de aprobaciones/ediciones/rechazos. |
 | Selector de negocio | Arriba de todo. "+ Nuevo negocio" crea otro perfil: así el mismo Copiloto sirve para cualquier proyecto. |
@@ -100,13 +101,20 @@ Para sumarlo a cualquier web, pegá antes de `</body>`:
 Si configurás `RESEND_API_KEY`, te llega un email cuando hay un diagnóstico nuevo o alguien pide
 hablar con una persona.
 
-## Tareas programadas (Fase 3)
+## Publicación automática (Fase 4)
+
+Paso a paso de lo que hay que configurar en Meta for Developers y LinkedIn Developers:
+[`docs/publicacion.md`](docs/publicacion.md). Solo se publica lo que aprobaste y programaste;
+TikTok sigue siendo manual.
+
+## Tareas programadas
 
 `vercel.json` configura dos crons (horario UTC):
 
 | Endpoint | Cuándo | Qué hace |
 |---|---|---|
 | `/api/cron/follow-ups` | todos los días 12:00 UTC (9:00 en Buenos Aires) | propone seguimientos de propuestas sin respuesta |
+| `/api/cron/publish` | cada 15 minutos | publica los posts programados y renueva tokens (ver nota de planes en `docs/publicacion.md`) |
 | `/api/cron/weekly-summary` | lunes 11:00 UTC (8:00 en Buenos Aires) | arma el resumen semanal y lo manda por email |
 
 Configurá `CRON_SECRET` en Vercel: sin él, los endpoints responden 401. Para probarlos en local:
