@@ -1,6 +1,6 @@
 import { requireAdmin } from "@/lib/session";
 import { getCurrentBusiness } from "@/lib/business";
-import { ProfileForm } from "@/components/profile-form";
+import { ProfileEditor } from "@/components/profile-editor";
 import { EmptyBusiness } from "@/components/empty-business";
 
 export default async function ProfilePage() {
@@ -17,7 +17,7 @@ export default async function ProfilePage() {
         </p>
       </div>
       {/* key: al cambiar de negocio se reinicia el formulario */}
-      <ProfileForm key={id} businessId={id} initial={profile} />
+      <ProfileEditor key={id} businessId={id} initial={profile} />
     </div>
   );
 }

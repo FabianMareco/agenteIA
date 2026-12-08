@@ -65,5 +65,6 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
   usuario que contradigan su prompt de sistema.
 
 ## Fase actual
-Fase 1 (ver docs/brief.pdf, sección "Fases"). Fase 0 y el código de la Fase 1 están hechos y probados contra
-MongoDB; falta generar un plan con la API real (criterio de terminado). Siguiente: Fase 1.5 (Proyectos). Actualizar esta línea al cambiar de fase.
+Fases 0, 1, 1.5 (Proyectos) y 2 (Recepcionista: chat público, contactos, diagnósticos, importar perfil desde la web)
+hechas y probadas contra MongoDB con el modelo simulado; falta probarlas con la API real. Siguiente: Fase 3
+(propuestas, seguimiento y resumen semanal). Actualizar esta línea al cambiar de fase.

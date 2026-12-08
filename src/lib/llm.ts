@@ -32,7 +32,7 @@ export function getModel(): string {
   return process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
 }
 
-function getEffort(): Effort {
+export function getEffort(): Effort {
   const value = process.env.ANTHROPIC_EFFORT?.trim();
   return value === "low" || value === "high" ? value : "medium";
 }
@@ -47,7 +47,8 @@ function supportsServerFallback(model: string): boolean {
  * Anthropic; en los tests la reemplazamos por respuestas simuladas (sin gastar API).
  */
 export interface LlmClient {
-  createMessage(params: BetaMessageStreamParams): Promise<BetaMessage>;
+  /** onText recibe cada fragmento de texto a medida que el modelo lo genera (para chats). */
+  createMessage(params: BetaMessageStreamParams, options?: { onText?: (delta: string) => void }): Promise<BetaMessage>;
 }
 
 let sdkClient: Anthropic | undefined;
@@ -60,10 +61,12 @@ export function createAnthropicClient(): LlmClient {
   sdkClient ??= new Anthropic({ maxRetries: 3 });
   const client = sdkClient;
   return {
-    async createMessage(params) {
-      // Usamos streaming aunque no mostremos los tokens uno a uno: evita timeouts
-      // cuando la respuesta es larga (un plan de 30 días lo es).
-      return client.beta.messages.stream(params).finalMessage();
+    async createMessage(params, options) {
+      // Usamos streaming siempre: evita timeouts cuando la respuesta es larga (un plan de
+      // 30 días lo es) y permite mostrar el texto del chat a medida que se escribe.
+      const stream = client.beta.messages.stream(params);
+      if (options?.onText) stream.on("text", options.onText);
+      return stream.finalMessage();
     },
   };
 }
@@ -164,6 +167,97 @@ function formatZodError(error: z.ZodError): string {
     .join("\n");
 }
 
+/** Ejecuta las herramientas pedidas por el modelo, validando cada input con Zod. */
+async function executeTools(
+  toolUses: BetaToolUseBlock[],
+  toolsByName: Map<string, AgentTool>,
+  onEvent?: (event: AgentEvent) => void,
+): Promise<{ results: BetaToolResultBlockParam[]; finished?: ToolOutcome }> {
+  const results: BetaToolResultBlockParam[] = [];
+  let finished: ToolOutcome | undefined;
+
+  for (const toolUse of toolUses) {
+    onEvent?.({ type: "tool_call", name: toolUse.name });
+    const tool = toolsByName.get(toolUse.name);
+    let outcome: ToolOutcome;
+
+    if (!tool) {
+      outcome = { content: `La herramienta ${toolUse.name} no existe.`, isError: true };
+    } else {
+      const parsed = tool.inputSchema.safeParse(toolUse.input);
+      if (!parsed.success) {
+        outcome = {
+          content: `Los datos no cumplen el formato. Corregí estos puntos y volvé a llamar a ${tool.name}:\n${formatZodError(parsed.error)}`,
+          isError: true,
+        };
+      } else {
+        try {
+          outcome = await tool.run(parsed.data);
+        } catch (error) {
+          console.error(`Error en la herramienta ${tool.name}`, error);
+          outcome = { content: "Error interno al ejecutar la herramienta.", isError: true };
+        }
+      }
+    }
+
+    onEvent?.({
+      type: "tool_result",
+      name: toolUse.name,
+      isError: Boolean(outcome.isError),
+      summary: outcome.content.slice(0, 200),
+    });
+    results.push({
+      type: "tool_result",
+      tool_use_id: toolUse.id,
+      content: outcome.content,
+      is_error: outcome.isError,
+    });
+    if (outcome.done && !outcome.isError) finished = outcome;
+  }
+  return { results, finished };
+}
+
+function buildParams(options: {
+  model: string;
+  maxTokens: number;
+  system: string;
+  extraSystem?: string;
+  tools: BetaTool[];
+  effort: Effort;
+  messages: BetaMessageParam[];
+}): BetaMessageStreamParams {
+  const system: BetaMessageStreamParams["system"] = [
+    // El prompt de sistema no cambia entre vueltas: lo marcamos para caché y así
+    // las vueltas siguientes cuestan menos.
+    { type: "text", text: options.system, cache_control: { type: "ephemeral" } },
+  ];
+  // Contexto que cambia en cada turno (va después del bloque cacheado).
+  if (options.extraSystem) system.push({ type: "text", text: options.extraSystem });
+  const params: BetaMessageStreamParams = {
+    model: options.model,
+    max_tokens: options.maxTokens,
+    system,
+    tools: options.tools,
+    // "auto": el modelo decide cuándo usar cada herramienta (el prompt le indica cuál usar).
+    tool_choice: { type: "auto" },
+    output_config: { effort: options.effort },
+    messages: options.messages,
+  };
+  if (supportsServerFallback(options.model)) {
+    params.betas = ["server-side-fallback-2026-07-01"];
+    params.fallbacks = "default";
+  }
+  return params;
+}
+
+function usageOf(response: BetaMessage): { tokensIn: number; tokensOut: number } {
+  const u = response.usage;
+  return {
+    tokensIn: u.input_tokens + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0),
+    tokensOut: u.output_tokens,
+  };
+}
+
 /** Ejecuta un agente con herramientas hasta que use la herramienta final. */
 export async function runAgent<R>(options: RunAgentOptions): Promise<RunAgentResult<R>> {
   const {
@@ -191,29 +285,10 @@ export async function runAgent<R>(options: RunAgentOptions): Promise<RunAgentRes
   for (let iteration = 1; iteration <= maxIterations; iteration++) {
     onEvent?.({ type: "llm_call", iteration });
 
-    const params: BetaMessageStreamParams = {
-      model,
-      max_tokens: maxTokens,
-      // El prompt de sistema no cambia entre vueltas: lo marcamos para caché y así
-      // las vueltas siguientes cuestan menos.
-      system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
-      tools: apiTools,
-      // "auto": el modelo decide cuándo usar cada herramienta (el prompt le indica cuál usar al final).
-      tool_choice: { type: "auto" },
-      output_config: { effort: getEffort() },
-      messages,
-    };
-    if (supportsServerFallback(model)) {
-      params.betas = ["server-side-fallback-2026-07-01"];
-      params.fallbacks = "default";
-    }
-
+    const params = buildParams({ model, maxTokens, system, tools: apiTools, effort: getEffort(), messages });
     const response = await client.createMessage(params);
 
-    const usage = response.usage;
-    const callIn =
-      usage.input_tokens + (usage.cache_read_input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0);
-    const callOut = usage.output_tokens;
+    const { tokensIn: callIn, tokensOut: callOut } = usageOf(response);
     tokensIn += callIn;
     tokensOut += callOut;
     onEvent?.({ type: "llm_response", iteration, tokensIn: callIn, tokensOut: callOut });
@@ -262,47 +337,7 @@ export async function runAgent<R>(options: RunAgentOptions): Promise<RunAgentRes
       continue;
     }
 
-    const results: BetaToolResultBlockParam[] = [];
-    let finished: ToolOutcome | undefined;
-
-    for (const toolUse of toolUses) {
-      onEvent?.({ type: "tool_call", name: toolUse.name });
-      const tool = toolsByName.get(toolUse.name);
-      let outcome: ToolOutcome;
-
-      if (!tool) {
-        outcome = { content: `La herramienta ${toolUse.name} no existe.`, isError: true };
-      } else {
-        const parsed = tool.inputSchema.safeParse(toolUse.input);
-        if (!parsed.success) {
-          outcome = {
-            content: `Los datos no cumplen el formato. Corregí estos puntos y volvé a llamar a ${tool.name}:\n${formatZodError(parsed.error)}`,
-            isError: true,
-          };
-        } else {
-          try {
-            outcome = await tool.run(parsed.data);
-          } catch (error) {
-            console.error(`Error en la herramienta ${tool.name}`, error);
-            outcome = { content: "Error interno al ejecutar la herramienta.", isError: true };
-          }
-        }
-      }
-
-      onEvent?.({
-        type: "tool_result",
-        name: toolUse.name,
-        isError: Boolean(outcome.isError),
-        summary: outcome.content.slice(0, 200),
-      });
-      results.push({
-        type: "tool_result",
-        tool_use_id: toolUse.id,
-        content: outcome.content,
-        is_error: outcome.isError,
-      });
-      if (outcome.done && !outcome.isError) finished = outcome;
-    }
+    const { results, finished } = await executeTools(toolUses, toolsByName, onEvent);
 
     if (finished) {
       return { result: finished.result as R, iterations: iteration, tokensIn, tokensOut };
@@ -316,4 +351,110 @@ export async function runAgent<R>(options: RunAgentOptions): Promise<RunAgentRes
     `El agente no terminó en ${maxIterations} vueltas sin entregar un resultado válido.`,
     nudges >= 2 ? "no_result" : "max_iterations",
   );
+}
+
+// ---------- Chat (recepcionista) ----------
+
+export interface ChatTurnOptions {
+  agentName: string;
+  businessId: string;
+  system: string;
+  /** Contexto del turno (por ejemplo, qué datos ya se guardaron). No se cachea. */
+  extraSystem?: string;
+  /** Historial completo, terminando en el mensaje nuevo del usuario. */
+  messages: BetaMessageParam[];
+  tools: AgentTool[];
+  maxIterations?: number;
+  maxTokens?: number;
+  effort?: Effort;
+  client?: LlmClient;
+  log?: LogActivity;
+  model?: string;
+  /** Recibe el texto a medida que se genera. */
+  onText?: (delta: string) => void;
+  onEvent?: (event: AgentEvent) => void;
+}
+
+export interface ChatTurnResult {
+  /** Texto completo que el asistente le mostró a la persona en este turno. */
+  text: string;
+  toolsUsed: string[];
+  refused: boolean;
+  tokensIn: number;
+  tokensOut: number;
+}
+
+/**
+ * Un turno de conversación: el modelo puede usar herramientas varias veces antes de
+ * responder. Termina cuando responde sin pedir herramientas.
+ */
+export async function runChatTurn(options: ChatTurnOptions): Promise<ChatTurnResult> {
+  const { agentName, businessId, maxIterations = 5, maxTokens = 4_000, onText, onEvent } = options;
+  const client = options.client ?? createAnthropicClient();
+  const log = options.log ?? logActivity;
+  const model = options.model ?? getModel();
+  const toolsByName = new Map(options.tools.map((tool) => [tool.name, tool]));
+  const apiTools = options.tools.map(toApiTool);
+  const messages = [...options.messages];
+  const textParts: string[] = [];
+  const toolsUsed: string[] = [];
+  let tokensIn = 0;
+  let tokensOut = 0;
+
+  for (let iteration = 1; iteration <= maxIterations; iteration++) {
+    const params = buildParams({
+      model,
+      maxTokens,
+      system: options.system,
+      extraSystem: options.extraSystem,
+      tools: apiTools,
+      effort: options.effort ?? "low",
+      messages,
+    });
+    // Separamos con un espacio el texto de vueltas distintas del mismo turno.
+    let first = true;
+    const response = await client.createMessage(params, {
+      onText: (delta) => {
+        if (first && textParts.length > 0) onText?.(" ");
+        first = false;
+        onText?.(delta);
+      },
+    });
+    const usage = usageOf(response);
+    tokensIn += usage.tokensIn;
+    tokensOut += usage.tokensOut;
+    await log({
+      businessId,
+      actor: "agent",
+      actorName: agentName,
+      action: "llm_call",
+      model: response.model,
+      tokensIn: usage.tokensIn,
+      tokensOut: usage.tokensOut,
+      details: `chat, stop_reason=${response.stop_reason}`,
+    });
+
+    if (response.stop_reason === "refusal") {
+      return { text: textParts.join(" "), toolsUsed, refused: true, tokensIn, tokensOut };
+    }
+
+    const text = response.content
+      .filter((b) => b.type === "text")
+      .map((b) => b.text)
+      .join("")
+      .trim();
+    if (text) textParts.push(text);
+
+    messages.push({ role: "assistant", content: response.content });
+    if (response.stop_reason === "pause_turn") continue;
+
+    const toolUses = response.content.filter((b): b is BetaToolUseBlock => b.type === "tool_use");
+    if (toolUses.length === 0 || response.stop_reason === "max_tokens") break;
+
+    toolsUsed.push(...toolUses.map((t) => t.name));
+    const { results } = await executeTools(toolUses, toolsByName, onEvent);
+    messages.push({ role: "user", content: results });
+  }
+
+  return { text: textParts.join(" ").trim(), toolsUsed, refused: false, tokensIn, tokensOut };
 }

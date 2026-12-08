@@ -5,7 +5,7 @@ a Medida. Negocio de prueba: Thalía. El brief completo está en [`docs/brief.pd
 y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md). El agente de Proyectos (Fase 1.5) está
 descrito en [`docs/brief-proyectos.md`](docs/brief-proyectos.md).
 
-**Estado:** Fase 0 (base) y Fase 1 (perfil + agente de contenido + bandeja) implementadas.
+**Estado:** Fases 0, 1, 1.5 (Proyectos) y 2 (Recepcionista) implementadas.
 
 ## Qué hay hoy
 
@@ -14,7 +14,10 @@ descrito en [`docs/brief-proyectos.md`](docs/brief-proyectos.md).
 | Bandeja | Posts pendientes: Aprobar, Editar, Rechazar o "Regenerar con corrección". Los aprobados tienen Copiar texto y Descargar guion. |
 | Calendario | Vista mensual por red y estado. Arrastrá un post a otro día para cambiar la fecha. |
 | Generar plan | Mes, objetivos, redes, frecuencia e idiomas. Lanza el agente y muestra su progreso en vivo. |
-| Perfil del negocio | Servicios, casos reales, tono, público, reglas. Todo lo que usan los agentes sale de acá. |
+| Proyectos | Ideas → plan con hitos y tareas (agente de Proyectos), próximos pasos y aviso de proyectos frenados. |
+| Contactos | Personas que dejaron sus datos en el chat: etapa, conversación completa y diagnóstico. |
+| Bandeja → Diagnósticos | Lo que preparó el recepcionista: Aprobar, Editar o Rechazar. |
+| Perfil del negocio | Servicios, casos reales, tono, público, reglas. Todo lo que usan los agentes sale de acá. "Importar desde la web" propone datos leyendo tu sitio; vos elegís qué aplicar. |
 | Actividad y costos | Tokens usados por día y por agente, y el historial de aprobaciones/ediciones/rechazos. |
 | Selector de negocio | Arriba de todo. "+ Nuevo negocio" crea otro perfil: así el mismo Copiloto sirve para cualquier proyecto. |
 
@@ -76,6 +79,23 @@ Podés usar Docker para desarrollar y Atlas en producción: solo cambia `MONGODB
 | `npm run seed` | crea los perfiles de partida si no existen |
 | `npm run hash-password -- "clave"` | genera el hash de la contraseña del admin |
 | `docker compose up -d` | MongoDB local |
+
+## Chat del recepcionista (Fase 2)
+
+Cada negocio tiene un chat público en `/chat/<slug>` (por ejemplo `/chat/thalia`, `?lang=en` para inglés).
+El recepcionista pregunta de a una cosa, guarda el contacto **solo con consentimiento** y deja un
+diagnóstico en la bandeja. No da precios cerrados ni plazos: si el modelo los escribe igual, un filtro
+reemplaza la respuesta antes de mostrarla. Límites: 20 mensajes por conversación y 40 por hora por IP.
+
+Para sumarlo a cualquier web, pegá antes de `</body>`:
+
+```html
+<script src="https://TU-DOMINIO/embed.js" data-business="thalia" data-lang="es"
+        data-color="#7c3aed" data-label="¿Te ayudo?" defer></script>
+```
+
+Si configurás `RESEND_API_KEY`, te llega un email cuando hay un diagnóstico nuevo o alguien pide
+hablar con una persona.
 
 ## Deploy en Vercel
 

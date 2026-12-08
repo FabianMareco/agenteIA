@@ -44,11 +44,19 @@ export function mockMessage(turn: MockTurn): BetaMessage {
 export function createMockClient(turns: MockTurn[]) {
   const calls: BetaMessageStreamParams[] = [];
   const client: LlmClient = {
-    async createMessage(params) {
+    async createMessage(params, options) {
       // Copia profunda: el agente sigue agregando mensajes al mismo array.
       calls.push(structuredClone(params));
       const turn = turns[calls.length - 1];
       if (!turn) throw new Error(`El mock no tiene respuesta para la llamada ${calls.length}`);
+      // Simula el streaming: entrega el texto en dos pedazos.
+      for (const block of turn.blocks) {
+        if (block.type === "text" && options?.onText) {
+          const half = Math.ceil(block.text.length / 2);
+          options.onText(block.text.slice(0, half));
+          options.onText(block.text.slice(half));
+        }
+      }
       return mockMessage(turn);
     },
   };

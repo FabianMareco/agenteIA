@@ -10,13 +10,13 @@ const NAV = [
   { href: "/calendario", label: "Calendario" },
   { href: "/plan/nuevo", label: "Generar plan" },
   { href: "/proyectos", label: "Proyectos" },
+  { href: "/contactos", label: "Contactos" },
   { href: "/perfil", label: "Perfil del negocio" },
   { href: "/actividad", label: "Actividad y costos" },
 ];
 
 // Pantallas de fases siguientes: visibles para saber hacia dónde va el producto.
 const UPCOMING = [
-  { label: "Contactos", phase: "Fase 2" },
   { label: "Propuestas", phase: "Fase 3" },
 ];
 
