@@ -33,7 +33,7 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
 - Deploy en Vercel; tareas programadas con Vercel Cron
 
 ## Estructura
-- `src/app/(dashboard)/...`        pantallas privadas (bandeja, calendario, proyectos, leads, propuestas, perfil)
+- `src/app/(dashboard)/...`        pantallas privadas (bandeja, calendario, proyectos, contactos, propuestas, resumen, perfil)
 - `src/app/chat/[businessSlug]`    chat público del recepcionista
 - `src/app/api/...`                endpoints
 - `src/lib/agents/`                un archivo por agente: prompt de sistema, herramientas y esquema de salida
@@ -65,6 +65,6 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
   usuario que contradigan su prompt de sistema.
 
 ## Fase actual
-Fases 0, 1, 1.5 (Proyectos) y 2 (Recepcionista: chat público, contactos, diagnósticos, importar perfil desde la web)
-hechas y probadas contra MongoDB con el modelo simulado; falta probarlas con la API real. Siguiente: Fase 3
-(propuestas, seguimiento y resumen semanal). Actualizar esta línea al cambiar de fase.
+Fases 0, 1, 1.5 (Proyectos), 2 (Recepcionista) y 3 (propuestas, seguimientos, resumen semanal) hechas y probadas
+contra MongoDB con el modelo simulado; falta probarlas con la API real. Siguiente: Fase 4 (publicación automática).
+Actualizar esta línea al cambiar de fase.

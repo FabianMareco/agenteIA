@@ -77,3 +77,18 @@ export const TASK_STATUS_LABELS: Record<TaskStatus, string> = {
 
 /** Días sin avances para considerar un proyecto "frenado". */
 export const STALLED_DAYS = 14;
+
+// pending: borrador del agente sin revisar · approved: lista para enviar · sent: enviada al cliente
+export const PROPOSAL_STATUSES = ["pending", "approved", "sent", "won", "lost", "rejected"] as const;
+export type ProposalStatus = (typeof PROPOSAL_STATUSES)[number];
+export const PROPOSAL_STATUS_LABELS: Record<ProposalStatus, string> = {
+  pending: "Borrador",
+  approved: "Lista para enviar",
+  sent: "Enviada",
+  won: "Ganada",
+  lost: "Perdida",
+  rejected: "Descartada",
+};
+
+/** Días sin respuesta a una propuesta enviada para proponer un seguimiento. */
+export const FOLLOW_UP_DAYS = 7;

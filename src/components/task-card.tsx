@@ -15,7 +15,8 @@ export interface TaskCardData {
 }
 
 /** Tarea propuesta por un agente: se aprueba (pasa a "Por hacer") o se rechaza. */
-export function TaskCard({ task }: { task: TaskCardData }) {
+/** sentButton: en los seguimientos, "Ya lo envié" marca la tarea como hecha. */
+export function TaskCard({ task, sentButton = false }: { task: TaskCardData; sentButton?: boolean }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -62,6 +63,11 @@ export function TaskCard({ task }: { task: TaskCardData }) {
         <button className="btn-primary py-1.5" disabled={pending} onClick={() => run(() => setTaskStatusAction(task.id, "todo"))}>
           Aprobar
         </button>
+        {sentButton && (
+          <button className="btn py-1.5" disabled={pending} onClick={() => run(() => setTaskStatusAction(task.id, "done"))}>
+            Ya lo envié
+          </button>
+        )}
         <button className="btn-danger" disabled={pending} onClick={() => run(() => setTaskStatusAction(task.id, "rejected"))}>
           Rechazar
         </button>

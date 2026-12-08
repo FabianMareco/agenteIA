@@ -11,13 +11,10 @@ const NAV = [
   { href: "/plan/nuevo", label: "Generar plan" },
   { href: "/proyectos", label: "Proyectos" },
   { href: "/contactos", label: "Contactos" },
+  { href: "/propuestas", label: "Propuestas" },
+  { href: "/resumen", label: "Resumen semanal" },
   { href: "/perfil", label: "Perfil del negocio" },
   { href: "/actividad", label: "Actividad y costos" },
-];
-
-// Pantallas de fases siguientes: visibles para saber hacia dónde va el producto.
-const UPCOMING = [
-  { label: "Propuestas", phase: "Fase 3" },
 ];
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -35,11 +32,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
             <NavLink key={item.href} href={item.href}>
               {item.label}
             </NavLink>
-          ))}
-          {UPCOMING.map((item) => (
-            <span key={item.label} className="block px-3 py-2 text-sm text-slate-400">
-              {item.label} <span className="text-xs">({item.phase})</span>
-            </span>
           ))}
         </nav>
       </aside>

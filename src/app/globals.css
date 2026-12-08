@@ -32,3 +32,12 @@ body {
     @apply text-sm font-medium text-slate-700;
   }
 }
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+  body {
+    background: white;
+  }
+}

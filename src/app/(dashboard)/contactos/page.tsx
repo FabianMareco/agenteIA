@@ -10,6 +10,12 @@ import { EmptyBusiness } from "@/components/empty-business";
 import { DiagnosisCard } from "@/components/diagnosis-card";
 import { toDiagnosisView, STAGE_LABELS } from "@/lib/leads";
 import { LeadStageSelect, CloseConversationButton } from "./lead-controls";
+import { GenerateProposalButton } from "@/components/generate-proposal-button";
+import { Proposal } from "@/lib/db/models/Proposal";
+import { PROPOSAL_STATUS_LABELS, type ProposalStatus } from "@/lib/constants";
+
+// "Generar propuesta" llama al modelo.
+export const maxDuration = 300;
 
 const CONVERSATION_STATUS = { open: "Abierta", closed: "Cerrada", handoff: "Pidió hablar con una persona" } as const;
 
@@ -38,6 +44,9 @@ export default async function ContactsPage(props: PageProps<"/contactos">) {
   }
   const diagnoses = selectedLead
     ? await Diagnosis.find({ businessId: business.id, leadId: selectedLead._id }).sort({ createdAt: -1 }).lean()
+    : [];
+  const proposals = selectedLead
+    ? await Proposal.find({ businessId: business.id, leadId: selectedLead._id }, { title: 1, status: 1, diagnosisId: 1 }).lean()
     : [];
   const serviceNames = Object.fromEntries(business.services.map((s) => [s.id, s.name]));
 
@@ -133,8 +142,26 @@ export default async function ContactsPage(props: PageProps<"/contactos">) {
               leadName={selectedLead?.name ?? ""}
               leadContact={d.status === "pending" ? "Pendiente" : d.status === "approved" ? "Aprobado" : "Rechazado"}
               serviceNames={serviceNames}
+              extra={
+                d.status === "approved" && !proposals.some((p) => String(p.diagnosisId) === String(d._id)) ? (
+                  <GenerateProposalButton diagnosisId={String(d._id)} />
+                ) : undefined
+              }
             />
           ))}
+          {proposals.length > 0 && (
+            <div className="card text-sm">
+              <p className="font-medium">Propuestas</p>
+              <ul className="mt-1 space-y-1">
+                {proposals.map((p) => (
+                  <li key={String(p._id)}>
+                    <Link href={`/propuestas/${String(p._id)}`} className="text-brand-700 hover:underline">{p.title}</Link>{" "}
+                    <span className="text-xs text-slate-500">· {PROPOSAL_STATUS_LABELS[p.status as ProposalStatus]}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {conversation && (
             <div className="card space-y-3 text-sm">
               <div className="flex items-center justify-between gap-2">

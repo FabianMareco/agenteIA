@@ -30,6 +30,7 @@ async function currentBusinessId(): Promise<string> {
 function refresh(projectId?: string) {
   revalidatePath("/proyectos");
   revalidatePath("/bandeja");
+  revalidatePath("/propuestas");
   if (projectId) revalidatePath(`/proyectos/${projectId}`);
 }
 

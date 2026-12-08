@@ -31,3 +31,33 @@ Registro corto de por qué el código está como está. Sumá una entrada cada v
   en los tests se usan versiones simuladas, sin base ni API.
 - **Seed honesto.** Los perfiles de partida solo tienen lo que dice el brief. Precios, casos y
   contacto quedan vacíos para que no aparezcan datos inventados en los posts.
+
+## Fase 2 (Recepcionista)
+
+- **Tres capas contra prompt injection.** (1) Las reglas viven en el prompt de sistema y el texto del
+  visitante va siempre en mensajes `user`. (2) Las herramientas del recepcionista no pueden hacer daño:
+  leen servicios y guardan datos *pending*. (3) `guardReply` revisa la respuesta final: si aparece un
+  precio que no es un "desde" del perfil, o una promesa de plazo, se reemplaza por una respuesta segura
+  antes de mostrarla y se cuenta en `guardFlags`.
+- **Consentimiento en el esquema.** `upsertLead` exige `consent: true` (literal): sin consentimiento el
+  modelo recibe un error y no se guarda nada. `saveDiagnosis` exige el contacto guardado antes.
+- **Límites.** 1000 caracteres por mensaje, 20 por conversación y 40 por hora por IP (guardamos solo el
+  hash de la IP, con un índice TTL que lo borra a la hora).
+- **Importar desde la web con protección SSRF.** Solo http/https en 80/443, sin credenciales en la URL,
+  y la IP se valida *al conectar* (lookup propio), así un DNS que cambia no apunta a la red interna.
+  El borrador no se guarda: se aplica al formulario y hay que tocar Guardar.
+
+## Fase 3 (Propuestas, seguimiento y resumen)
+
+- **El agente propone precios, el dueño decide.** El brief pide precio en USD. El agente no puede bajar
+  de un precio "desde" en USD, el total tiene que cerrar con los ítems y, si un servicio no tiene
+  precio de referencia, tiene que explicar la estimación en `pricingNotes` (que no sale en el PDF).
+- **PDF con la impresión del navegador.** `/imprimir/propuesta/[id]` es una página pensada para
+  "Guardar como PDF": sin dependencias, con el mismo texto que se editó y en el idioma del contacto.
+- **Seguimientos sin envío automático.** Un cron diario crea una tarea *pending* con borrador de
+  mensaje cuando una propuesta enviada lleva 7 días sin respuesta (máximo 3). El dueño la copia y la
+  manda; "El cliente respondió" reinicia la cuenta. Ganada/perdida cierra los seguimientos abiertos.
+- **Resumen semanal que no depende del modelo.** El snapshot sale de la base; si no hay clave o el
+  modelo falla, se arma un resumen solo con números. Una semana sin movimiento no llama al modelo.
+- **Crons protegidos.** Vercel manda `Authorization: Bearer CRON_SECRET`; sin secreto configurado los
+  endpoints responden 401. La comparación es de tiempo constante.

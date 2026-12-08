@@ -6,6 +6,8 @@ import { countPendingByKind, INBOX_KINDS, type InboxKind } from "@/lib/inbox";
 import { PostsSection } from "./posts-section";
 import { ProjectsSection } from "./projects-section";
 import { DiagnosesSection } from "./diagnoses-section";
+import { ProposalsSection } from "./proposals-section";
+import { FollowUpsSection } from "./follow-ups-section";
 
 // Algunas acciones de la bandeja llaman al modelo ("Regenerar con corrección").
 export const maxDuration = 300;
@@ -49,6 +51,8 @@ export default async function InboxPage({ searchParams }: PageProps<"/bandeja">)
       {kind === "posts" && <PostsSection businessId={business.id} estado={estado} />}
       {kind === "proyectos" && <ProjectsSection businessId={business.id} />}
       {kind === "diagnosticos" && <DiagnosesSection businessId={business.id} />}
+      {kind === "propuestas" && <ProposalsSection businessId={business.id} />}
+      {kind === "seguimientos" && <FollowUpsSection businessId={business.id} />}
     </div>
   );
 }
