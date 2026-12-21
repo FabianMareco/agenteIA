@@ -1,0 +1,37 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;background:var(--color-ground);overflow:hidden;color:var(--color-ink);}
+.panel{position:absolute;overflow:hidden;background:#000;}
+.wrap{position:absolute;inset:0;}
+.vid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;}
+.txt{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;}
+.big{font-family:'League Gothic';text-transform:uppercase;letter-spacing:0.01em;line-height:0.92;}
+.line{font-family:'Oswald';font-weight:400;line-height:1.2;}
+.quote{font-family:'EB Garamond';font-style:italic;line-height:1.15;}
+.acc{color:var(--color-accent);}
+.w,.l{display:inline-block;}
+
+#cita-panel{left:0px;top:0px;width:1060px;height:1080px;}
+#cita-txt{left:1140px;top:200px;width:600px;height:680px;}
+
+  </style>
+  <div id="root" data-composition-id="cita" data-width="1920" data-height="1080">
+    <div id="cita-panel" class="panel">
+      <div id="cita-wrap-v1" class="wrap" data-layout-allow-overflow style="z-index:1"><video id="cita-v1" class="clip vid" data-start="0" data-duration="0.6" data-media-start="8.4" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/across-2.mp4" style="object-position:48% 50%"></video></div>
+      <div id="cita-flood" style="position:absolute;inset:0;background:var(--color-ground);z-index:5"></div>
+    </div>
+    <div id="cita-q" style="position:absolute;z-index:10;left:240px;top:160px;width:1440px;height:760px;;display:flex;flex-direction:column;justify-content:center;gap:36px">
+      <div id="cita-a" class="clip quote" data-start="0.55" data-duration="3.45" data-track-index="1" style="font-size:104px"><span class="w">«Enseñarás</span> <span class="w">a</span> <span class="w">volar,</span><br><span class="w">pero</span> <span class="w">no</span> <span class="w">volarán</span><br><span class="w">tu</span> <span class="w">vuelo»</span></div>
+      <div id="cita-b" class="clip line" data-start="1.6" data-duration="2.4" data-track-index="2" style="font-size:34px;opacity:0.8"><span class="w">Manuel</span> <span class="w">Vallejos</span> <span class="w">(1950–2021),</span> <span class="w">en</span> <span class="w">su</span> <span class="w">cuaderno</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cita-flood", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power2.inOut" }, 0.1);
+    tl.fromTo("#cita-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.11 }, 0.6);
+    tl.fromTo("#cita-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.05 }, 1.65);
+
+    window.__timelines["cita"] = tl;
+  </script>
+</template>

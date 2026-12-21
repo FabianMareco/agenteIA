@@ -1,0 +1,43 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;background:var(--color-ground);overflow:hidden;color:var(--color-ink);}
+.panel{position:absolute;overflow:hidden;background:#000;}
+.wrap{position:absolute;inset:0;}
+.vid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;}
+.txt{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;}
+.big{font-family:'League Gothic';text-transform:uppercase;letter-spacing:0.01em;line-height:0.92;}
+.line{font-family:'Oswald';font-weight:400;line-height:1.2;}
+.quote{font-family:'EB Garamond';font-style:italic;line-height:1.15;}
+.acc{color:var(--color-accent);}
+.w,.l{display:inline-block;}
+
+#cecilia-panel{left:0px;top:740px;width:1080px;height:1180px;}
+#cecilia-txt{left:120px;top:300px;width:760px;height:410px;}
+#cecilia-txt2{left:120px;top:300px;width:760px;height:410px;}
+  </style>
+  <div id="root" data-composition-id="cecilia" data-width="1080" data-height="1920">
+    <div id="cecilia-panel" class="panel">
+      <div id="cecilia-wrap-v1" class="wrap" data-layout-allow-overflow style="z-index:1"><video id="cecilia-v1" class="clip vid" data-start="0" data-duration="3.0" data-media-start="25.0" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/cecilia-explica.mp4" style="object-position:38% 50%"></video></div><div id="cecilia-wrap-v2" class="wrap" data-layout-allow-overflow style="z-index:2"><video id="cecilia-v2" class="clip vid" data-start="3.0" data-duration="3.0" data-media-start="1.0" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/cecilia-explica.mp4" style="object-position:52% 50%"></video></div>
+    </div>
+    <div id="cecilia-txt" class="txt">
+      <div id="cecilia-a" class="clip" data-start="0.15" data-duration="2.85" data-track-index="1" style="display:flex;flex-direction:column;gap:12px">
+        <div class="big" id="cecilia-name" style="font-size:132px"><span class="l">C</span><span class="l">e</span><span class="l">c</span><span class="l">i</span><span class="l">l</span><span class="l">i</span><span class="l">a</span><br><span class="l">G</span><span class="l">u</span><span class="l">t</span><span class="l">e</span><span class="l">r</span><span class="l">m</span><span class="l">a</span><span class="l">n</span></div>
+        <div class="line" id="cecilia-role" style="font-size:52px"><span class="w">Discípula</span> <span class="w">directa</span> <span class="w">de</span> <span class="w">Manuel</span></div>
+      </div>
+    </div>
+    <div id="cecilia-txt2" class="txt">
+      <div id="cecilia-b" class="clip big" data-start="3.05" data-duration="2.95" data-track-index="1" style="font-size:180px"><span class="w">Lo</span> <span class="w">aprendió</span><br><span class="w">de</span> <span class="w">él.</span><br><span class="w acc">Hoy</span> <span class="w">lo</span> <span class="w">enseña.</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cecilia-name .l", { opacity: 0.0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.045 }, 0.15);
+    tl.fromTo("#cecilia-role .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.75);
+    tl.to("#cecilia-a .l, #cecilia-a .w", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in", stagger: 0.03 }, 2.8);
+    tl.fromTo("#cecilia-wrap-v2", { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 3.0);
+    tl.fromTo("#cecilia-b .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.1 }, 3.05);
+
+    window.__timelines["cecilia"] = tl;
+  </script>
+</template>

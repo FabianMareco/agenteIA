@@ -1,0 +1,43 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;background:var(--color-ground);overflow:hidden;color:var(--color-ink);}
+.panel{position:absolute;overflow:hidden;background:#000;}
+.wrap{position:absolute;inset:0;}
+.vid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;}
+.txt{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;}
+.big{font-family:'League Gothic';text-transform:uppercase;letter-spacing:0.01em;line-height:0.92;}
+.line{font-family:'Oswald';font-weight:400;line-height:1.2;}
+.quote{font-family:'EB Garamond';font-style:italic;line-height:1.15;}
+.acc{color:var(--color-accent);}
+.w,.l{display:inline-block;}
+
+#principios-panel{left:0px;top:0px;width:1060px;height:1080px;}
+#principios-txt{position:absolute;left:1140px;top:200px;width:600px;height:680px;}
+.txt-item{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;}
+  </style>
+  <div id="root" data-composition-id="principios" data-width="1920" data-height="1080">
+    <div id="principios-panel" class="panel">
+      <div id="principios-wrap-fijar" class="wrap" data-layout-allow-overflow style="z-index:1"><video id="principios-fijar" class="clip vid" data-start="0.0" data-duration="2.4" data-media-start="2.0" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/tendu-cambio.mp4" style="object-position:54% 50%"></video></div><div id="principios-wrap-transitar" class="wrap" data-layout-allow-overflow style="z-index:2"><video id="principios-transitar" class="clip vid" data-start="2.4" data-duration="2.4" data-media-start="0.2" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/diagonal.mp4" style="object-position:44% 50%"></video></div><div id="principios-wrap-cortar" class="wrap" data-layout-allow-overflow style="z-index:3"><video id="principios-cortar" class="clip vid" data-start="4.8" data-duration="2.4" data-media-start="20.6" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/battements-vertical.mp4" style="object-position:50% 46%"></video></div>
+    </div>
+    <div id="principios-txt">
+      <div id="principios-fijar" class="clip txt-item" data-start="0.0" data-duration="2.4" data-track-index="1"><div class="big w" id="principios-fijar-w" style="font-size:170px">Fijar<span class="acc">.</span></div><div class="line" id="principios-fijar-s" style="font-size:34px"><span class="w">Llegar</span> <span class="w">a</span> <span class="w">cada</span> <span class="w">posición</span> <span class="w">y</span> <span class="w">sostenerla.</span></div></div>
+      <div id="principios-transitar" class="clip txt-item" data-start="2.4" data-duration="2.4" data-track-index="1"><div class="big w" id="principios-transitar-w" style="font-size:170px">Transitar<span class="acc">.</span></div><div class="line" id="principios-transitar-s" style="font-size:34px"><span class="w">De</span> <span class="w">dónde</span> <span class="w">viene,</span> <span class="w">hacia</span> <span class="w">dónde</span> <span class="w">va.</span></div></div>
+      <div id="principios-cortar" class="clip txt-item" data-start="4.8" data-duration="2.4" data-track-index="1"><div class="big w" id="principios-cortar-w" style="font-size:170px">Cortar<span class="acc">.</span></div><div class="line" id="principios-cortar-s" style="font-size:34px"><span class="w">Salir</span> <span class="w">de</span> <span class="w">una</span> <span class="w">figura</span> <span class="w">de</span> <span class="w">golpe.</span></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#principios-wrap-fijar", { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 0.0);
+    tl.fromTo("#principios-fijar-w", { opacity: 0, scale: 1.18, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "expo.out", transformOrigin: "0% 100%" }, 0.02);
+    tl.fromTo("#principios-fijar-s .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.06 }, 0.3);
+    tl.fromTo("#principios-wrap-transitar", { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 2.4);
+    tl.fromTo("#principios-transitar-w", { opacity: 0, scale: 1.18, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "expo.out", transformOrigin: "0% 100%" }, 2.42);
+    tl.fromTo("#principios-transitar-s .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.06 }, 2.6999999999999997);
+    tl.fromTo("#principios-wrap-cortar", { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 4.8);
+    tl.fromTo("#principios-cortar-w", { opacity: 0, scale: 1.18, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "expo.out", transformOrigin: "0% 100%" }, 4.819999999999999);
+    tl.fromTo("#principios-cortar-s .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.06 }, 5.1);
+
+    window.__timelines["principios"] = tl;
+  </script>
+</template>

@@ -1,0 +1,37 @@
+<template>
+  <style>
+
+#root{position:absolute;inset:0;background:var(--color-ground);overflow:hidden;color:var(--color-ink);}
+.panel{position:absolute;overflow:hidden;background:#000;}
+.wrap{position:absolute;inset:0;}
+.vid{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;}
+.txt{position:absolute;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;}
+.big{font-family:'League Gothic';text-transform:uppercase;letter-spacing:0.01em;line-height:0.92;}
+.line{font-family:'Oswald';font-weight:400;line-height:1.2;}
+.quote{font-family:'EB Garamond';font-style:italic;line-height:1.15;}
+.acc{color:var(--color-accent);}
+.w,.l{display:inline-block;}
+
+#hook-panel{left:0px;top:740px;width:1080px;height:1180px;}
+#hook-txt{left:120px;top:300px;width:760px;height:410px;}
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-panel" class="panel">
+      <div id="hook-wrap-v1" class="wrap" data-layout-allow-overflow style="z-index:1"><video id="hook-v1" class="clip vid" data-start="0" data-duration="3.3" data-media-start="2.2" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/archivo-manuel.mp4" style="object-position:34% 50%"></video></div>
+    </div>
+    <div id="hook-txt" class="txt">
+      <div id="hook-a" class="clip line" data-start="0" data-duration="3.3" data-track-index="1" style="font-size:52px"><span class="w">Esta</span> <span class="w">clase</span> <span class="w">la</span> <span class="w">creó</span></div>
+      <div id="hook-b" class="clip big acc" data-start="0.5" data-duration="2.8" data-track-index="2" style="font-size:132px"><span class="l">M</span><span class="l">a</span><span class="l">n</span><span class="l">u</span><span class="l">e</span><span class="l">l</span><br><span class="l">V</span><span class="l">a</span><span class="l">l</span><span class="l">l</span><span class="l">e</span><span class="l">j</span><span class="l">o</span><span class="l">s</span></div>
+      <div id="hook-c" class="clip line" data-start="1.2" data-duration="2.1" data-track-index="3" style="font-size:32px;opacity:0.72"><span class="w">Archivo:</span> <span class="w">clase</span> <span class="w">de</span> <span class="w">Manuel</span> <span class="w">en</span> <span class="w">la</span> <span class="w">UNA</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.0);
+    tl.fromTo("#hook-b .l", { opacity: 0.0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.045 }, 0.5);
+    tl.fromTo("#hook-c .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.05 }, 1.25);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

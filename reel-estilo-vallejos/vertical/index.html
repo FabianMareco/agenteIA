@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[{"id": "color-ground", "type": "color", "label": "Fondo", "default": "#15100B"}, {"id": "color-ink", "type": "color", "label": "Texto", "default": "#F2E8D8"}, {"id": "color-accent", "type": "color", "label": "Acento", "default": "#D9A441"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #15100B;
+        --color-ink: #F2E8D8;
+        --color-accent: #D9A441;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--color-ground); }
+      #root { position: relative; width: 100%; height: 100%; }
+      #ground { position: absolute; inset: 0; background: var(--color-ground); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.5" data-width="1080" data-height="1920">
+      <div id="ground"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.0" data-duration="3.3" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="hoy" data-composition-id="hoy" data-composition-src="compositions/hoy.html" data-start="3.3" data-duration="2.7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="principios" data-composition-id="principios" data-composition-src="compositions/principios.html" data-start="6.0" data-duration="7.2" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cuerpo" data-composition-id="cuerpo" data-composition-src="compositions/cuerpo.html" data-start="13.2" data-duration="2.4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cecilia" data-composition-id="cecilia" data-composition-src="compositions/cecilia.html" data-start="15.6" data-duration="6.0" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="repertorio" data-composition-id="repertorio" data-composition-src="compositions/repertorio.html" data-start="21.6" data-duration="4.4" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cita" data-composition-id="cita" data-composition-src="compositions/cita.html" data-start="26.0" data-duration="4.0" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="cierre" data-composition-id="cierre" data-composition-src="compositions/cierre.html" data-start="30.0" data-duration="6.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
