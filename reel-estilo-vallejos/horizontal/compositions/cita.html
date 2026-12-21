@@ -13,15 +13,17 @@
 .w,.l{display:inline-block;}
 .mono{font-family:'IBM Plex Mono';font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
 .lbar{position:absolute;left:0;right:0;height:10%;background:#000;z-index:5;}
+.telon{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 18%,rgba(255,196,150,0.13),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,0.26) 0px,rgba(255,255,255,0.035) 48px,rgba(0,0,0,0.26) 96px),var(--color-bordo);}
 
 #cita-panel{left:0px;top:0px;width:1060px;height:1080px;}
 #cita-txt{left:1140px;top:200px;width:600px;height:680px;}
 
   </style>
   <div id="root" data-composition-id="cita" data-width="1920" data-height="1080">
+    <div id="cita-telon" class="telon"></div>
     <div id="cita-panel" class="panel">
       <div id="cita-wrap-v1" class="wrap" data-layout-allow-overflow style="z-index:1"><video id="cita-v1" class="clip vid" data-start="0" data-duration="0.6" data-media-start="8.4" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/across-2.mp4" style="object-position:48% 50%"></video></div>
-      <div id="cita-flood" style="position:absolute;inset:0;background:var(--color-ground);z-index:5"></div>
+      <div id="cita-flood" class="telon" style="z-index:5"></div>
     </div>
     <div id="cita-q" style="position:absolute;z-index:10;left:240px;top:160px;width:1440px;height:760px;;display:flex;flex-direction:column;justify-content:center;gap:36px">
       <div id="cita-a" class="clip quote" data-start="0.55" data-duration="3.45" data-track-index="1" style="font-size:104px"><span class="w">«Enseñarás</span> <span class="w">a</span> <span class="w">volar,</span><br><span class="w">pero</span> <span class="w">no</span> <span class="w">volarán</span><br><span class="w">tu</span> <span class="w">vuelo»</span></div>

@@ -13,6 +13,7 @@
 .w,.l{display:inline-block;}
 .mono{font-family:'IBM Plex Mono';font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
 .lbar{position:absolute;left:0;right:0;height:10%;background:#000;z-index:5;}
+.telon{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 18%,rgba(255,196,150,0.13),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,0.26) 0px,rgba(255,255,255,0.035) 48px,rgba(0,0,0,0.26) 96px),var(--color-bordo);}
 
 #principios-panel{left:0px;top:740px;width:1080px;height:1180px;}
 #principios-txt{position:absolute;left:120px;top:300px;width:760px;height:410px;}
@@ -24,9 +25,10 @@
 .hud-line.cut{stroke:#fff;stroke-width:7;}
 .hud-dot{fill:var(--color-accent);opacity:0;}
 .hud-lab{position:absolute;font-size:30px;color:var(--color-ink);white-space:nowrap;}
-.hud-lab .w{background:rgba(21,16,11,0.78);padding:6px 12px;}
+.hud-lab .w{background:rgba(70,14,24,0.86);padding:6px 12px;}
   </style>
   <div id="root" data-composition-id="principios" data-width="1080" data-height="1920">
+    <div id="principios-telon" class="telon"></div>
     <div id="principios-panel" class="panel">
       <div id="principios-wrap-fijar" class="wrap" data-layout-allow-overflow style="z-index:1"><video id="principios-fijar" class="clip vid" data-start="0.0" data-duration="2.4" data-media-start="2.0" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/tendu-cambio.mp4" style="object-position:56% 50%"></video></div><div id="principios-wrap-transitar" class="wrap" data-layout-allow-overflow style="z-index:2"><video id="principios-transitar" class="clip vid" data-start="2.4" data-duration="2.4" data-media-start="0.2" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/diagonal.mp4" style="object-position:42% 50%"></video></div><div id="principios-wrap-cortar" class="wrap" data-layout-allow-overflow style="z-index:3"><video id="principios-cortar" class="clip vid" data-start="4.8" data-duration="2.4" data-media-start="20.6" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/battements-vertical.mp4" style="object-position:50% 52%"></video></div>
       <div id="principios-hud-fijar" class="clip hud" data-start="0" data-duration="2.4" data-track-index="2">
@@ -62,6 +64,7 @@
     tl.fromTo("#principios-wrap-cortar", { scale: 1.12 }, { scale: 1, duration: 0.45, ease: "expo.out" }, 4.8);
     tl.fromTo("#principios-cortar-w", { opacity: 0, scale: 1.18, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.16, ease: "expo.out", transformOrigin: "0% 100%" }, 4.819999999999999);
     tl.fromTo("#principios-cortar-s .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.06 }, 5.1);
+    tl.fromTo("#principios-telon", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power3.inOut" }, 0);
     tl.fromTo("#principios-hud-fijar .hud-line", { opacity: 0 }, { opacity: 1, duration: 0.08, stagger: 0.05 }, 0.3);
     tl.fromTo("#principios-hf-g", { scale: 1.35 }, { scale: 1, duration: 0.3, ease: "expo.out", transformOrigin: "55.0% 70.0%" }, 0.62);
     tl.fromTo("#principios-hf-l .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.8);

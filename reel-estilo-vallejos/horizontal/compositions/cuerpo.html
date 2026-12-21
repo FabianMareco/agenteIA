@@ -13,12 +13,14 @@
 .w,.l{display:inline-block;}
 .mono{font-family:'IBM Plex Mono';font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
 .lbar{position:absolute;left:0;right:0;height:10%;background:#000;z-index:5;}
+.telon{position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 18%,rgba(255,196,150,0.13),transparent 70%),repeating-linear-gradient(90deg,rgba(0,0,0,0.26) 0px,rgba(255,255,255,0.035) 48px,rgba(0,0,0,0.26) 96px),var(--color-bordo);}
 
 #cuerpo-panel{left:0px;top:0px;width:1060px;height:1080px;}
 #cuerpo-txt{left:1140px;top:200px;width:600px;height:680px;}
 
   </style>
   <div id="root" data-composition-id="cuerpo" data-width="1920" data-height="1080">
+    <div id="cuerpo-telon" class="telon"></div>
     <div id="cuerpo-panel" class="panel">
       <div id="cuerpo-wrap-v1" class="wrap" data-layout-allow-overflow style="z-index:1"><video id="cuerpo-v1" class="clip vid" data-start="0" data-duration="2.4" data-media-start="32.0" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/across.mp4" style="object-position:46% 50%"></video></div>
     </div>
