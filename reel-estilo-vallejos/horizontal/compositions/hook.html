@@ -23,14 +23,14 @@
     <div id="hook-txt" class="txt">
       <div id="hook-a" class="clip line" data-start="0" data-duration="3.3" data-track-index="1" style="font-size:46px"><span class="w">Esta</span> <span class="w">clase</span> <span class="w">la</span> <span class="w">creó</span></div>
       <div id="hook-b" class="clip big acc" data-start="0.5" data-duration="2.8" data-track-index="2" style="font-size:132px"><span class="l">M</span><span class="l">a</span><span class="l">n</span><span class="l">u</span><span class="l">e</span><span class="l">l</span><br><span class="l">V</span><span class="l">a</span><span class="l">l</span><span class="l">l</span><span class="l">e</span><span class="l">j</span><span class="l">o</span><span class="l">s</span></div>
-      <div id="hook-c" class="clip line" data-start="1.2" data-duration="2.1" data-track-index="3" style="font-size:28px;opacity:0.72"><span class="w">Archivo:</span> <span class="w">clase</span> <span class="w">de</span> <span class="w">Manuel</span> <span class="w">en</span> <span class="w">la</span> <span class="w">UNA</span></div>
+      <div id="hook-c" class="clip line" data-start="0.9" data-duration="2.4" data-track-index="3" style="font-size:28px;opacity:0.72"><span class="w">Técnica</span> <span class="w">de</span> <span class="w">la</span> <span class="w">Danza</span> <span class="w">Jazz,</span> <span class="w">UNA</span></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#hook-a .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.0);
     tl.fromTo("#hook-b .l", { opacity: 0.0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.045 }, 0.5);
-    tl.fromTo("#hook-c .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.05 }, 1.25);
+    tl.fromTo("#hook-c .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.05 }, 0.95);
 
     window.__timelines["hook"] = tl;
   </script>
