@@ -17,17 +17,16 @@
 
 #cierre-panel{left:0px;top:1300px;width:1080px;height:620px;}
   </style>
-  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920" data-composition-variables='[{"id": "lugar", "type": "string", "label": "Lugar", "default": "SBG Estudio"}, {"id": "fechas", "type": "string", "label": "Fechas", "default": "Fechas a confirmar"}, {"id": "cta", "type": "string", "label": "Llamada a la acción", "default": "Sumate a la lista de difusión"}]'>
+  <div id="root" data-composition-id="cierre" data-width="1080" data-height="1920" data-composition-variables='[{"id": "fecha", "type": "string", "label": "Fecha", "default": "Febrero 2027"}, {"id": "info", "type": "string", "label": "Aviso", "default": "Próximamente más info"}, {"id": "cta", "type": "string", "label": "Llamada a la acción", "default": "Sumate a la lista de difusión"}]'>
     <div id="cierre-telon" class="telon"></div>
     <div id="cierre-panel" class="panel" style="left:0px;top:1300px;width:1080px;height:620px;">
       <div id="cierre-wrap-v1" class="wrap" data-layout-allow-overflow style="z-index:1"><video id="cierre-v1" class="clip vid" data-start="0" data-duration="6.5" data-media-start="14.2" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/diagonal.mp4" style="object-position:50% 50%"></video></div>
     </div>
     <div id="cierre-txt" style="position:absolute;left:120px;top:300px;width:650px;height:960px;;display:flex;flex-direction:column;justify-content:center;gap:22px">
-      <div id="cierre-kicker" class="clip line" data-start="0.1" data-duration="6.4" data-track-index="1" style="font-size:52px"><span class="w">Workshop</span></div>
+      <div id="cierre-kicker" class="clip line" data-start="0.1" data-duration="6.4" data-track-index="1" style="font-size:52px"><span class="w">Workshop</span> <span class="w">de</span> <span class="w">danza</span> <span class="w">jazz</span></div>
       <div id="cierre-title" class="clip big" data-start="0.2" data-duration="6.3" data-track-index="2" style="font-size:142px"><span class="w">Estilo</span><br><span class="w">Vallejos</span></div>
-      <div id="cierre-dias" class="clip line" data-start="0.9" data-duration="5.6" data-track-index="3" style="font-size:52px"><span class="w">2 días</span> <span class="w">·</span> <span class="w">3 horas por día</span></div>
-      <div id="cierre-lugar" class="clip line" data-start="1.2" data-duration="5.3" data-track-index="4" style="font-size:52px"><span class="w" data-var-text="lugar">SBG Estudio</span> <span class="w">·</span> <span class="w" data-var-text="fechas">Fechas a confirmar</span></div>
-      <div id="cierre-equipo" class="clip line" data-start="1.6" data-duration="4.9" data-track-index="5" style="font-size:40px;opacity:0.85"><span class="w">Con Cecilia Guterman.</span> <span class="w">Asisten Malena Palet</span> <span class="w">y Fabián Mareco.</span></div>
+      <div id="cierre-fecha" class="clip big" data-start="0.9" data-duration="5.6" data-track-index="3" style="font-size:81px;margin-top:6px"><span class="w" data-var-text="fecha">Febrero 2027</span></div>
+      <div id="cierre-info" class="clip line" data-start="1.3" data-duration="5.2" data-track-index="4" style="font-size:52px;opacity:0.85"><span class="w" data-var-text="info">Próximamente más info</span></div>
       <div id="cierre-cta" class="clip big acc" data-start="2.6" data-duration="3.9" data-track-index="6" style="font-size:111px;margin-top:10px"><span class="cta-in" style="display:block" data-var-text="cta">Sumate a la lista de difusión</span></div>
     </div>
   </div>
@@ -35,9 +34,8 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#cierre-kicker .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.1);
     tl.fromTo("#cierre-title .w", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "expo.out", stagger: 0.12 }, 0.2);
-    tl.fromTo("#cierre-dias .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 0.9);
-    tl.fromTo("#cierre-lugar .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 1.2);
-    tl.fromTo("#cierre-equipo .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.1 }, 1.6);
+    tl.fromTo("#cierre-fecha .w", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "expo.out" }, 0.9);
+    tl.fromTo("#cierre-info .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.08 }, 1.3);
     tl.fromTo("#cierre-cta .cta-in", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "expo.out" }, 2.6);
 
     window.__timelines["cierre"] = tl;
