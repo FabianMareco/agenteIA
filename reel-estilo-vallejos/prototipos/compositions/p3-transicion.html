@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: var(--negro); color: var(--crema); }
+    .disp { font-family: "Big Shoulders Display"; text-transform: uppercase; line-height: 0.84; }
+    /* Una sola tira lleva las dos tomas: la velocidad del corte es la misma de los dos lados */
+    #p3-strip { position: absolute; left: 0; top: 0; width: 2160px; height: 1920px; filter: url(#p3-blur); will-change: transform, filter; }
+    .panel { position: absolute; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    .panel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #p3-a { left: 0; }
+    #p3-b { left: 1080px; }
+    #p3-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,9,8,0.75) 0%, rgba(11,9,8,0.2) 34%, rgba(11,9,8,0) 50%); }
+    #p3-word { position: absolute; left: 116px; top: 320px; font-size: 226px; font-weight: 700; white-space: nowrap; transform-origin: 0% 50%; }
+    #p3-word .oro { color: var(--oro); }
+    #p3-sub { position: absolute; left: 122px; top: 545px; font-family: "Cormorant Garamond"; font-style: italic; font-size: 58px; opacity: 0; }
+  </style>
+  <div data-hf-id="hf-a1p2" id="root" data-composition-id="p3" data-width="1080" data-height="1920">
+    <svg data-hf-id="hf-30au" width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter data-hf-id="hf-uxcb" id="p3-blur" x="-10%" y="0%" width="120%" height="100%"><fegaussianblur data-hf-id="hf-upk3" id="p3-blur-g" stdDeviation="0 0" /></filter>
+    </svg>
+    <div data-hf-id="hf-599v" id="p3-strip" data-layout-allow-overflow="">
+      <div data-hf-id="hf-qs5h" id="p3-a" class="panel">
+        <video data-color-grading="{&quot;preset&quot;:&quot;muted-editorial&quot;,&quot;intensity&quot;:0.6,&quot;adjust&quot;:{&quot;exposure&quot;:-0.02,&quot;contrast&quot;:0.12,&quot;highlights&quot;:-0.25,&quot;shadows&quot;:0.06,&quot;whites&quot;:0,&quot;blacks&quot;:-0.08,&quot;temperature&quot;:0.1,&quot;tint&quot;:0.08,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.12},&quot;details&quot;:{&quot;vignette&quot;:0.28,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.22,&quot;grainSize&quot;:0.3,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-hf4o" id="p3-giro" class="clip" data-start="0" data-duration="1.0" data-media-start="0" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/src/giro.mp4"></video>
+      </div>
+      <div data-hf-id="hf-wxva" id="p3-b" class="panel">
+        <video data-color-grading="{&quot;preset&quot;:&quot;muted-editorial&quot;,&quot;intensity&quot;:0.6,&quot;adjust&quot;:{&quot;exposure&quot;:-0.02,&quot;contrast&quot;:0.12,&quot;highlights&quot;:-0.25,&quot;shadows&quot;:0.06,&quot;whites&quot;:0,&quot;blacks&quot;:-0.08,&quot;temperature&quot;:0.1,&quot;tint&quot;:0.08,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.12},&quot;details&quot;:{&quot;vignette&quot;:0.28,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.22,&quot;grainSize&quot;:0.3,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-c9xg" id="p3-tango" class="clip" data-start="0.4" data-duration="2.6" data-media-start="0.4" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/src/cuerpo.mp4"></video>
+        <div data-hf-id="hf-kphq" id="p3-shade"></div>
+        <div data-hf-id="hf-fjie" id="p3-word" class="disp">Transitar<span data-hf-id="hf-nkzp" class="oro">.</span></div>
+        <div data-hf-id="hf-yxbc" id="p3-sub">De dónde viene, hacia dónde va.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const g = document.querySelector("#p3-blur-g");
+    const blur = { x: 0 };
+    const paint = () => g.setAttribute("stdDeviation", blur.x.toFixed(2) + " 0");
+    paint();
+    // el giro de la bailarina dispara el paneo: acelera, pasa rápido, frena
+    tl.fromTo("#p3-strip", { x: 0 }, { x: -1080, duration: 0.6, ease: "power3.inOut" }, 0.42);
+    tl.fromTo(blur, { x: 0 }, { x: 46, duration: 0.3, ease: "power3.in", onUpdate: paint }, 0.42);
+    tl.fromTo(blur, { x: 46 }, { x: 0, duration: 0.3, ease: "power3.out", onUpdate: paint, immediateRender: false }, 0.72);
+    // TRANSITAR llega estirado por la velocidad y se recoge al frenar
+    tl.fromTo("#p3-word", { scaleX: 1.9 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 0.95);
+    tl.fromTo("#p3-word", { x: 0 }, { x: -46, duration: 1.95, ease: "none", immediateRender: false }, 1.05);
+    tl.fromTo("#p3-sub", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 1.1);
+    window.__timelines["p3"] = tl;
+  </script>
+</template>
