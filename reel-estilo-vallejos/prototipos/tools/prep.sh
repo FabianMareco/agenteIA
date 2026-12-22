@@ -16,4 +16,6 @@ enc -ss 16.6 -t 3.0 -i "$U"/*tango_across*.mp4 -vf "crop=270:480:50:0,$SC" "$O/c
 enc -ss 0.2 -t 1.0 -i "$U"/*Deboules.mp4 -vf "crop=270:480:'min(250+380*t,578)':0,$SC" "$O/giro.mp4"
 # CECILIA: paneo lento que recorre la elongacion de la cabeza a los pies
 enc -ss 28.7 -t 4.0 -i "$U"/6625cd2e*.mp4 -vf "crop=270:480:'40+34*t':0,$SC" "$O/cecilia.mp4"
+# TRANSMISION: Cecilia demostrando entre alumnas (mitad inferior del split)
+enc -ss 6.0 -t 4.5 -i "$U"/41a978a3*.mp4 -vf "crop=540:480:'170+6*t':0,fps=30,scale=1080:960:flags=lanczos,unsharp=5:5:0.5,setsar=1" "$O/ensena.mp4"
 echo listo

@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; color: var(--crema); }
+    .full { position: absolute; inset: 0; }
+    .disp { font-family: "Big Shoulders Display"; text-transform: uppercase; line-height: 0.84; font-weight: 800; }
+    .mono { font-family: "IBM Plex Mono"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; }
+    /* La danza vive adentro de las letras: el video, encima una capa negra con letras blancas en multiplicar */
+    #p5-vwrap { position: absolute; left: 0; top: -1150px; width: 1080px; height: 1920px; }
+    #p5-vwrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #p5-knock { background: #000; mix-blend-mode: multiply; }
+    #p5-knock .t { color: #fff; }
+    .t { position: absolute; left: 112px; white-space: nowrap; }
+    .t1 { top: 180px; font-size: 330px; }
+    .t2 { top: 500px; font-size: 246px; }
+    #p5-solid .t { color: var(--crema); }
+    #p5-solid { clip-path: inset(0% 100% 0% 0%); }
+    .info { position: absolute; left: 120px; opacity: 0; }
+    #p5-kicker { top: 122px; font-size: 30px; }
+    #p5-fecha { top: 730px; font-size: 106px; font-weight: 700; color: var(--oro); }
+    #p5-lugar { top: 836px; font-size: 30px; }
+    #p5-prox { top: 876px; font-family: "Archivo"; font-style: italic; font-weight: 350; font-size: 44px; }
+    #p5-cta { top: 952px; font-family: "Big Shoulders Display"; font-weight: 700; text-transform: uppercase; font-size: 64px; letter-spacing: 0.02em; }
+    #p5-ctarule { position: absolute; left: 120px; top: 1026px; width: 640px; height: 4px; background: var(--oro); transform-origin: 0% 50%; transform: scaleX(0); }
+  </style>
+  <div data-hf-id="hf-i4nc" id="root" data-composition-id="p5" data-width="1080" data-height="1350">
+    <div data-hf-id="hf-nlkp" id="p5-vwrap">
+      <video data-color-grading="{&quot;preset&quot;:&quot;muted-editorial&quot;,&quot;intensity&quot;:0.6,&quot;adjust&quot;:{&quot;exposure&quot;:-0.02,&quot;contrast&quot;:0.12,&quot;highlights&quot;:-0.25,&quot;shadows&quot;:0.06,&quot;whites&quot;:0,&quot;blacks&quot;:-0.08,&quot;temperature&quot;:0.1,&quot;tint&quot;:0.08,&quot;vibrance&quot;:0,&quot;saturation&quot;:-0.12},&quot;details&quot;:{&quot;vignette&quot;:0.28,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.22,&quot;grainSize&quot;:0.3,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-3if4" id="p5-v" class="clip" data-start="0" data-duration="3.0" data-media-start="0" data-track-index="0" data-hf-media-start-basis="local" muted playsinline src="assets/src/cuerpo.mp4"></video>
+    </div>
+    <div data-hf-id="hf-2rqh" id="p5-knock" class="clip full" data-start="0" data-duration="3.0" data-track-index="1" data-layout-allow-overlap>
+      <div data-hf-id="hf-uglh" class="t t1 disp">Estilo</div>
+      <div data-hf-id="hf-hjn6" class="t t2 disp">Vallejos</div>
+    </div>
+    <div data-hf-id="hf-zvtp" id="p5-type" class="clip full" data-start="0" data-duration="6.0" data-track-index="2">
+      <div data-hf-id="hf-ogkq" id="p5-solid" class="full" data-layout-allow-overlap>
+        <div data-hf-id="hf-50pl" class="t t1 disp">Estilo</div>
+        <div data-hf-id="hf-ksxi" class="t t2 disp">Vallejos</div>
+      </div>
+      <div data-hf-id="hf-hbzj" id="p5-kicker" class="info mono">Workshop de danza jazz</div>
+      <div data-hf-id="hf-sgwb" id="p5-fecha" class="info disp">Febrero 2027</div>
+      <div data-hf-id="hf-nrsk" id="p5-lugar" class="info mono">Buenos Aires · Argentina</div>
+      <div data-hf-id="hf-9kbe" id="p5-prox" class="info">Próximamente más información.</div>
+      <div data-hf-id="hf-fitu" id="p5-cta" class="info">Sumate a la lista de difusión</div>
+      <div data-hf-id="hf-rbqv" id="p5-ctarule"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // las letras se abren y adentro se baila
+    tl.fromTo("#p5-knock .t", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.out", stagger: 0.14 }, 0.25);
+    tl.fromTo("#p5-vwrap", { scale: 1.08 }, { scale: 1, duration: 2.6, ease: "power1.out" }, 0);
+    // la danza se vuelve nombre: la letra se llena de crema
+    tl.fromTo("#p5-solid", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.75, ease: "power2.inOut" }, 2.05);
+    tl.fromTo("#p5-kicker", { opacity: 0 }, { opacity: 0.9, duration: 0.4, ease: "none" }, 1.0);
+    tl.fromTo("#p5-fecha", { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "expo.out" }, 2.75);
+    tl.fromTo("#p5-lugar", { opacity: 0 }, { opacity: 0.9, duration: 0.35, ease: "none" }, 3.15);
+    tl.fromTo("#p5-prox", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.45);
+    tl.fromTo("#p5-cta", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.75);
+    tl.fromTo("#p5-ctarule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 3.95);
+    window.__timelines["p5"] = tl;
+  </script>
+</template>

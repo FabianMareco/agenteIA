@@ -6,3 +6,4 @@ HOY='{"preset":"muted-editorial","intensity":0.6,"adjust":{"temperature":0.1,"ti
 t(){ node "$L" media-treatment --file "compositions/$1" --selector "$2" --grading "$3" --apply --json >/dev/null 2>&1 && echo "ok $2" || echo "FAIL $2"; }
 t p2-legado.html "#p2-arch" "$ARCH"; t p2-legado.html "#p2-fg" "$ARCH"
 for s in "p1-tipografia.html:#p1-fijar-v" "p1-tipografia.html:#p1-fijar-img" "p1-tipografia.html:#p1-cuerpo-v" "p3-transicion.html:#p3-giro" "p3-transicion.html:#p3-tango" "p4-cecilia.html:#p4-v" "p5-cierre.html:#p5-v"; do t "${s%%:*}" "${s#*:}" "$HOY"; done
+t p6-transmision.html "#p6-arch" "$ARCH"; t p6-transmision.html "#p6-hoy" "$HOY"

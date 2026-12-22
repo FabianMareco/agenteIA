@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #000; color: var(--crema); }
+    #p7-curtain { position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.35) 100%),
+        repeating-linear-gradient(90deg, #3A0D14 0px, #5E1621 46px, #72202C 70px, #5E1621 94px, #3A0D14 140px); }
+    #p7-curtain::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--oro); opacity: 0.85; }
+    /* foco de escenario sobre la cita */
+    #p7-spot { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 38% at 50% 50%, rgba(11,9,8,0.62) 0%, rgba(11,9,8,0.35) 55%, rgba(11,9,8,0) 100%); opacity: 0; }
+    #p7-quote { position: absolute; left: 120px; width: 768px; top: 50%; transform: translateY(-62%); font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-size: 80px; line-height: 1.12; opacity: 0; }
+    #p7-by { position: absolute; left: 120px; top: 50%; margin-top: 230px; font-family: "IBM Plex Mono"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; font-size: 28px; color: var(--oro); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="p7" data-width="1080" data-height="1920">
+    <div id="p7-curtain" class="clip" data-start="0" data-duration="4.0" data-track-index="0">
+      <div id="p7-spot"></div>
+      <div id="p7-quote">«Enseñarás a volar, pero no volarán tu vuelo»</div>
+      <div id="p7-by">Manuel Vallejos · de su cuaderno</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#p7-spot", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.05);
+    tl.fromTo("#p7-quote", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 0.2);
+    tl.fromTo("#p7-by", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 1.1);
+    // el telón sube y descubre el cierre
+    tl.fromTo("#p7-curtain", { yPercent: 0 }, { yPercent: -101, duration: 0.7, ease: "power2.inOut" }, 3.3);
+    window.__timelines["p7"] = tl;
+  </script>
+</template>
