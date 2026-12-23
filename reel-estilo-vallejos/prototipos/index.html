@@ -32,6 +32,12 @@
       <div id="p6" data-composition-id="p6" data-composition-src="compositions/p6-transmision.html" data-start="17.0" data-duration="4.5" data-track-index="0" data-width="1080" data-height="1920"></div>
       <div id="p7" data-composition-id="p7" data-composition-src="compositions/p7-telon.html" data-start="21.5" data-duration="6.0" data-track-index="0" data-width="1080" data-height="1920"></div>
       <div id="p5" data-composition-id="p5" data-composition-src="compositions/p5-cierre.html" data-start="27.5" data-duration="9.0" data-track-index="0" data-width="1080" data-height="1920"></div>
+      <!-- Música A · Jazz-funk dinámico (Sonilo, original). Pista independiente: el respiro del telón
+           (21,5–27,5) y el crescendo hacia el cierre están declarados acá, no horneados en el archivo. -->
+      <audio id="musica" class="clip" src="assets/audio/musica-A.wav" data-start="0" data-duration="36.5" data-track-index="1"
+        data-volume="1" data-fade-in="0.05" data-fade-out="0.2"
+        data-fx-chain='{"version":1,"nodes":[{"type":"lowpass","id":"tel","label":"Telón: música lejana","params":{"frequency":20000}},{"type":"limiter","id":"lim","params":{"limit":-1}}]}'
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":1},{"t":21.0,"v":1},{"t":22.2,"v":0.3},{"t":26.4,"v":0.3},{"t":27.5,"v":1},{"t":36.5,"v":1}]},{"target":"fx.tel.frequency","points":[{"t":0,"v":20000},{"t":21.0,"v":20000},{"t":22.2,"v":1600},{"t":26.4,"v":1600},{"t":27.45,"v":20000},{"t":36.5,"v":20000}]}]}'></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};
