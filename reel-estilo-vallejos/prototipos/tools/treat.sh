@@ -7,3 +7,5 @@ t(){ node "$L" media-treatment --file "compositions/$1" --selector "$2" --gradin
 t p2-legado.html "#p2-arch" "$ARCH"; t p2-legado.html "#p2-fg" "$ARCH"
 for s in "p1-tipografia.html:#p1-fijar-v" "p1-tipografia.html:#p1-fijar-img" "p1-tipografia.html:#p1-cuerpo-v" "p3-transicion.html:#p3-giro" "p3-transicion.html:#p3-tango" "p4-cecilia.html:#p4-v" "p5-cierre.html:#p5-v"; do t "${s%%:*}" "${s#*:}" "$HOY"; done
 t p6-transmision.html "#p6-arch" "$ARCH"; t p6-transmision.html "#p6-hoy" "$HOY"
+FOTO='{"preset":"vintage-wash","intensity":0.35,"adjust":{"contrast":0.08,"blacks":-0.06},"details":{"grain":0.42,"grainSize":0.4,"vignette":0.35},"effects":{"filmArtifacts":0.25}}'
+t p7-telon.html "#p7-foto" "$FOTO"

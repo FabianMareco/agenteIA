@@ -1,30 +1,61 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #000; color: var(--crema); }
-    #p7-curtain { position: absolute; inset: 0;
-      background:
-        linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 80%, rgba(0,0,0,0.35) 100%),
-        repeating-linear-gradient(90deg, #3A0D14 0px, #5E1621 46px, #72202C 70px, #5E1621 94px, #3A0D14 140px); }
-    #p7-curtain::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--oro); opacity: 0.85; }
-    /* foco de escenario sobre la cita */
-    #p7-spot { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 38% at 50% 50%, rgba(11,9,8,0.62) 0%, rgba(11,9,8,0.35) 55%, rgba(11,9,8,0) 100%); opacity: 0; }
-    #p7-quote { position: absolute; left: 120px; width: 768px; top: 50%; transform: translateY(-62%); font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-size: 80px; line-height: 1.12; opacity: 0; }
-    #p7-by { position: absolute; left: 120px; top: 50%; margin-top: 230px; font-family: "IBM Plex Mono"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; font-size: 28px; color: var(--oro); opacity: 0; }
+    /* la fotografía espera detrás del telón: la mano extendida apunta hacia la cita */
+    #p7-fotowrap { position: absolute; left: 0; top: 434px; width: 1080px; height: 1581px; transform-origin: 50% 30%; }
+    #p7-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #p7-fotofade { position: absolute; left: 0; top: 434px; width: 1080px; height: 220px; background: linear-gradient(180deg, #000 0%, rgba(0,0,0,0) 100%); }
+    /* luz de escena: un foco cálido que respira apenas sobre la foto */
+    #p7-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 55% 34% at 52% 52%, rgba(255,196,120,0.16) 0%, rgba(255,196,120,0) 70%); mix-blend-mode: screen; opacity: 0; }
+    /* el telón */
+    .panel { position: absolute; top: 0; width: 600px; height: 1920px; background-size: 100% 100%; }
+    #p7-izq { left: 0; background-image: url("assets/src/telon/panel-izq.png"); transform-origin: 0% 50%; }
+    #p7-der { left: 480px; background-image: url("assets/src/telon/panel-der.png"); transform-origin: 100% 50%; }
+    #p7-spot { position: absolute; inset: 0; background: radial-gradient(ellipse 48% 40% at 50% 54%, rgba(255,170,90,0.42) 0%, rgba(255,140,70,0.16) 45%, rgba(0,0,0,0) 75%); mix-blend-mode: screen; opacity: 0; }
+    #p7-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.65) 100%); }
+    #p7-bamb { position: absolute; left: 0; top: 0; width: 1080px; height: 300px; background: url("assets/src/telon/bambalina.png") 0 0 / 100% 100% no-repeat; }
+    #p7-black { position: absolute; inset: 0; background: #000; }
+    /* texto */
+    #p7-title { position: absolute; left: 120px; top: 330px; font-family: "IBM Plex Mono"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; font-size: 28px; color: var(--oro); opacity: 0; }
+    #p7-quote { position: absolute; left: 120px; top: 386px; width: 800px; font-family: "EB Garamond"; font-style: italic; font-weight: 400; font-size: 62px; line-height: 1.14; }
+    #p7-quote .ql { display: block; white-space: nowrap; clip-path: inset(0% 100% 0% 0%); }
+    #p7-by { position: absolute; left: 120px; top: 568px; font-family: "IBM Plex Mono"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; font-size: 28px; opacity: 0; }
   </style>
-  <div id="root" data-composition-id="p7" data-width="1080" data-height="1920">
-    <div id="p7-curtain" class="clip" data-start="0" data-duration="4.0" data-track-index="0">
-      <div id="p7-spot"></div>
-      <div id="p7-quote">«Enseñarás a volar, pero no volarán tu vuelo»</div>
-      <div id="p7-by">Manuel Vallejos · de su cuaderno</div>
+  <div data-hf-id="hf-x2ki" id="root" data-composition-id="p7" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-1gmg" id="p7-stage" class="clip" data-start="0" data-duration="6.0" data-track-index="0" style="position:absolute;inset:0">
+      <div data-hf-id="hf-d3ih" id="p7-fotowrap"><img data-color-grading="{&quot;preset&quot;:&quot;vintage-wash&quot;,&quot;intensity&quot;:0.35,&quot;adjust&quot;:{&quot;exposure&quot;:0.03,&quot;contrast&quot;:0.08,&quot;highlights&quot;:-0.1,&quot;shadows&quot;:0.16,&quot;whites&quot;:-0.04,&quot;blacks&quot;:-0.06,&quot;temperature&quot;:0.13,&quot;tint&quot;:0,&quot;vibrance&quot;:-0.08,&quot;saturation&quot;:-0.08},&quot;details&quot;:{&quot;vignette&quot;:0.35,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0.42,&quot;grainSize&quot;:0.4,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0.25,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;}" data-hf-id="hf-7efx" id="p7-foto" src="assets/src/manuel-foto-1080.jpg" alt="Manuel Vallejos"></div>
+      <div data-hf-id="hf-s53j" id="p7-fotofade"></div>
+      <div data-hf-id="hf-bygg" id="p7-glow"></div>
+      <div data-hf-id="hf-3yst" id="p7-title">De sus anotaciones personales</div>
+      <div data-hf-id="hf-x92l" id="p7-quote" data-layout-allow-overlap=""><span data-hf-id="hf-hj7f" class="ql">«Enseñarás a volar,</span><span data-hf-id="hf-hxt3" class="ql">pero no volarán tu vuelo»</span></div>
+      <div data-hf-id="hf-uham" id="p7-by">— Manuel Vallejos</div>
+      <div data-hf-id="hf-hwk2" id="p7-izq" class="panel"></div>
+      <div data-hf-id="hf-unq1" id="p7-der" class="panel"></div>
+      <div data-hf-id="hf-8jer" id="p7-spot"></div>
+      <div data-hf-id="hf-myrv" id="p7-vig"></div>
+      <div data-hf-id="hf-mw71" id="p7-bamb"></div>
+      <div data-hf-id="hf-dim0" id="p7-black"></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#p7-spot", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.05);
-    tl.fromTo("#p7-quote", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 0.2);
-    tl.fromTo("#p7-by", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "none" }, 1.1);
-    // el telón sube y descubre el cierre
-    tl.fromTo("#p7-curtain", { yPercent: 0 }, { yPercent: -101, duration: 0.7, ease: "power2.inOut" }, 3.3);
+    // 1. desde el negro aparece el telón cerrado
+    tl.fromTo("#p7-black", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "power1.out" }, 0);
+    // 2. una luz cálida se enciende en el centro
+    tl.fromTo("#p7-spot", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut" }, 0.25);
+    // 3. el telón se abre: los paños corren hacia los lados y los pliegues se juntan
+    tl.fromTo("#p7-izq", { scaleX: 1, skewY: 0 }, { scaleX: 0.2, duration: 1.6, ease: "power2.inOut" }, 1.0);
+    tl.fromTo("#p7-der", { scaleX: 1 }, { scaleX: 0.2, duration: 1.6, ease: "power2.inOut" }, 1.04);
+    tl.to("#p7-spot", { opacity: 0.35, duration: 1.2, ease: "power1.inOut" }, 1.5);
+    // 4. la fotografía: un acercamiento lento, casi imperceptible
+    tl.fromTo("#p7-fotowrap", { scale: 1.07 }, { scale: 1.0, duration: 5.2, ease: "power1.out" }, 0.8);
+    tl.fromTo("#p7-glow", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power1.inOut" }, 1.6);
+    // 5. título y cita, como si se escribiera
+    tl.fromTo("#p7-title", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 2.1);
+    tl.fromTo("#p7-quote .ql", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.75, ease: "power1.inOut", stagger: 0.7 }, 2.45);
+    tl.fromTo("#p7-by", { opacity: 0 }, { opacity: 0.85, duration: 0.5, ease: "none" }, 3.85);
+    // 6. fundido al negro: entra el cierre
+    tl.to("#p7-black", { opacity: 1, duration: 0.45, ease: "power1.in" }, 5.55);
     window.__timelines["p7"] = tl;
   </script>
 </template>
