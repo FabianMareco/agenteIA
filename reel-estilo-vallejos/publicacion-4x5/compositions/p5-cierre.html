@@ -5,22 +5,28 @@
     .disp { font-family: "Big Shoulders Display"; text-transform: uppercase; line-height: 0.84; font-weight: 800; }
     .mono { font-family: "IBM Plex Mono"; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; }
     /* La danza vive adentro de las letras: el video, encima una capa negra con letras blancas en multiplicar */
-    #p5-vwrap { position: absolute; left: 0; top: -1150px; width: 1080px; height: 1920px; }
+    #p5-vwrap { position: absolute; left: 0; top: -1080px; width: 1080px; height: 1920px; }
     #p5-vwrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     #p5-knock { background: #000; mix-blend-mode: multiply; }
     #p5-knock .t { color: #fff; }
     .t { position: absolute; left: 112px; white-space: nowrap; }
-    .t1 { top: 180px; font-size: 330px; }
-    .t2 { top: 500px; font-size: 246px; }
+    .t1 { top: 250px; font-size: 290px; }
+    .t2 { top: 510px; font-size: 218px; }
     #p5-solid .t { color: var(--crema); }
     #p5-solid { clip-path: inset(0% 100% 0% 0%); }
     .info { position: absolute; left: 120px; opacity: 0; }
-    #p5-kicker { top: 122px; font-size: 30px; }
-    #p5-fecha { top: 730px; font-size: 106px; font-weight: 700; color: var(--oro); }
-    #p5-lugar { top: 836px; font-size: 30px; }
-    #p5-prox { top: 876px; font-family: "Archivo"; font-style: italic; font-weight: 350; font-size: 44px; }
-    #p5-cta { top: 952px; font-family: "Big Shoulders Display"; font-weight: 700; text-transform: uppercase; font-size: 64px; letter-spacing: 0.02em; }
-    #p5-ctarule { position: absolute; left: 120px; top: 1026px; width: 640px; height: 4px; background: var(--oro); transform-origin: 0% 50%; transform: scaleX(0); }
+    #p5-kicker { top: 200px; font-size: 30px; }
+    #p5-fecha { top: 720px; font-size: 96px; font-weight: 700; color: var(--oro); }
+    #p5-lugar { top: 820px; font-size: 30px; }
+    #p5-prox { top: 856px; font-family: "Archivo"; font-style: italic; font-weight: 350; font-size: 42px; }
+    #p5-cta { top: 928px; font-family: "Big Shoulders Display"; font-weight: 700; text-transform: uppercase; font-size: 56px; line-height: 0.96; letter-spacing: 0.02em; }
+    #p5-cta .ig { color: var(--oro); }
+    #p5-consul { top: 1070px; font-size: 28px; letter-spacing: 0.14em; }
+    #p5-mail { position: absolute; left: 120px; top: 1110px; display: flex; align-items: center; gap: 18px; opacity: 0; }
+    #p5-mail svg { width: 40px; height: 30px; flex: none; }
+    #p5-mail svg path, #p5-mail svg rect { fill: none; stroke: var(--oro); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+    #p5-mail span { font-family: "IBM Plex Mono"; font-weight: 500; font-size: 36px; letter-spacing: 0.01em; color: var(--crema); text-transform: none; }
+    #p5-ctarule { position: absolute; left: 120px; top: 1044px; width: 640px; height: 4px; background: var(--oro); transform-origin: 0% 50%; transform: scaleX(0); }
   </style>
   <div data-hf-id="hf-i4nc" id="root" data-composition-id="p5" data-width="1080" data-height="1350">
     <div data-hf-id="hf-nlkp" id="p5-vwrap">
@@ -30,7 +36,7 @@
       <div data-hf-id="hf-uglh" class="t t1 disp">Estilo</div>
       <div data-hf-id="hf-hjn6" class="t t2 disp">Vallejos</div>
     </div>
-    <div data-hf-id="hf-zvtp" id="p5-type" class="clip full" data-start="0" data-duration="6.0" data-track-index="2">
+    <div data-hf-id="hf-zvtp" id="p5-type" class="clip full" data-start="0" data-duration="9.0" data-track-index="2">
       <div data-hf-id="hf-ogkq" id="p5-solid" class="full" data-layout-allow-overlap>
         <div data-hf-id="hf-50pl" class="t t1 disp">Estilo</div>
         <div data-hf-id="hf-ksxi" class="t t2 disp">Vallejos</div>
@@ -39,8 +45,10 @@
       <div data-hf-id="hf-sgwb" id="p5-fecha" class="info disp">Febrero 2027</div>
       <div data-hf-id="hf-nrsk" id="p5-lugar" class="info mono">Buenos Aires · Argentina</div>
       <div data-hf-id="hf-9kbe" id="p5-prox" class="info">Próximamente más información.</div>
-      <div data-hf-id="hf-fitu" id="p5-cta" class="info">Sumate a la lista de difusión</div>
+      <div data-hf-id="hf-fitu" id="p5-cta" class="info">Unite al canal de difusión<br>en <span class="ig">Instagram</span></div>
       <div data-hf-id="hf-rbqv" id="p5-ctarule"></div>
+      <div id="p5-consul" class="info mono">Consultas y más información:</div>
+      <div id="p5-mail"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="27" rx="3"/><path d="M2.5 3.5 L20 17 L37.5 3.5"/></svg><span>equipoestilovallejos@gmail.com</span></div>
     </div>
   </div>
   <script>
@@ -56,6 +64,11 @@
     tl.fromTo("#p5-prox", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.45);
     tl.fromTo("#p5-cta", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.75);
     tl.fromTo("#p5-ctarule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 3.95);
+    // contacto: entra cuando la invitación ya se leyó
+    tl.fromTo("#p5-consul", { opacity: 0 }, { opacity: 0.85, duration: 0.45, ease: "none" }, 4.45);
+    tl.fromTo("#p5-mail", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 4.7);
+    // la placa respira: un acercamiento mínimo durante la lectura, sin congelar el cuadro
+    tl.fromTo("#p5-type", { scale: 1 }, { scale: 1.025, duration: 6.2, ease: "none", transformOrigin: "120px 760px" }, 2.8);
     window.__timelines["p5"] = tl;
   </script>
 </template>

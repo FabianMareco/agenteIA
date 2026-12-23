@@ -15,18 +15,21 @@ if os.path.islink(A): os.unlink(A)
 shutil.copytree(os.path.join(SRC, "assets"), A, dirs_exist_ok=True,
                 ignore=shutil.ignore_patterns("candidatas"))   # el renderizador no sigue enlaces
 
-def fix(s):
+def fix(s, name=""):
+    # Desplazamiento vertical por escena: el telón queda igual (el texto va debajo de la bambalina)
+    # y el cierre sube parejo 80 px para quedar centrado en 1350.
+    shift, minimo = {"p7-telon": (0, 300), "p5-cierre": (80, 250)}.get(os.path.basename(name)[:-5], (SHIFT, 300))
     s = s.replace('data-height="1920"', f'data-height="{H}"')
     s = s.replace('content="width=1080, height=1920"', f'content="width=1080, height={H}"')
     s = s.replace('html, body { width: 1080px; height: 1920px;', f'html, body {{ width: 1080px; height: {H}px;')
     s = s.replace("top:1700px", "top:1230px")                      # esquinas inferiores de FIJAR
-    s = s.replace("top: -950px", f"top: {-950 - SHIFT}px")         # video adentro de ESTILO VALLEJOS
+    s = s.replace("top: -1000px", f"top: {-1000 - shift}px")       # video adentro de ESTILO VALLEJOS (p5)
     s = re.sub(r"(#p3-[a-z-]+[^}]*?)height: 1920px", lambda m: m.group(1) + f"height: {H}px", s)
-    s = re.sub(r"top: ?(\d+)px", lambda m: m.group(0) if int(m.group(1)) < 300 or int(m.group(1)) == 1230
-               else m.group(0).replace(m.group(1), str(int(m.group(1)) - SHIFT)), s)
+    s = re.sub(r"top: ?(\d+)px", lambda m: m.group(0) if int(m.group(1)) < minimo or int(m.group(1)) == 1230
+               else m.group(0).replace(m.group(1), str(int(m.group(1)) - shift)), s)
     return s
 
 for name in ["index.html"] + ["compositions/" + c for c in sorted(os.listdir(os.path.join(SRC, "compositions"))) if c.endswith(".html")]:
     s = open(os.path.join(SRC, name)).read()
-    open(os.path.join(DST, name), "w").write(fix(s))
+    open(os.path.join(DST, name), "w").write(fix(s, name))
 print("ok", DST)
