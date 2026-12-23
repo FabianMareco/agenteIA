@@ -1,0 +1,32 @@
+[
+ {
+  "start": 0,
+  "label": "intro",
+  "prompt": "Cinematic orchestral jazz overture: lush strings and muted trumpet over brushed drums and upright-style bass, suspenseful, 96 BPM swung."
+ },
+ {
+  "start": 5,
+  "label": "verse",
+  "prompt": "Dark, nostalgic orchestral jazz: low strings, Rhodes, distant muted trumpet, soft brushes."
+ },
+ {
+  "start": 10,
+  "label": "chorus",
+  "prompt": "Orchestral tutti hit, then swinging cinematic groove with strings and woodwinds, electric bass and drums."
+ },
+ {
+  "start": 16.5,
+  "label": "bridge",
+  "prompt": "Strings and flugelhorn in dialogue, warm and emotional, thinning out."
+ },
+ {
+  "start": 21.5,
+  "label": "break",
+  "prompt": "Theatre curtain reveal: no drums, shimmering high strings, harp-like arpeggios, held chords, intimate muted trumpet line."
+ },
+ {
+  "start": 26.5,
+  "label": "outro",
+  "prompt": "Timpani and strings crescendo, brass entering, then Triumphant orchestral jazz finale: full strings and brass with swinging drums, resolving on a grand final chord with a clean cutoff."
+ }
+]

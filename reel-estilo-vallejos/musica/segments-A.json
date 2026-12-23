@@ -1,0 +1,32 @@
+[
+ {
+  "start": 0,
+  "label": "intro",
+  "prompt": "Cinematic jazz-funk intro: tight acoustic drums and syncopated slap electric bass enter over a held string pedal, punchy trumpet and sax stabs, warm Rhodes, 106 BPM."
+ },
+ {
+  "start": 5,
+  "label": "verse",
+  "prompt": "Lighter jazz-funk groove: Rhodes comping, electric bass and soft congas, brass resting, mysterious and elegant."
+ },
+ {
+  "start": 10,
+  "label": "chorus",
+  "prompt": "Full big band hit then driving dance groove: brass section riffs, syncopated bass, acoustic drums, Latin percussion, short alto sax fill."
+ },
+ {
+  "start": 16.5,
+  "label": "bridge",
+  "prompt": "Call and response between strings and muted brass over a thinning groove, decrescendo toward silence."
+ },
+ {
+  "start": 21.5,
+  "label": "break",
+  "prompt": "Hushed theatrical reveal: no drums, sustained warm strings rising, gentle cymbal swell and Rhodes, soft muted trumpet phrase."
+ },
+ {
+  "start": 26.5,
+  "label": "outro",
+  "prompt": "Snare roll and brass crescendo, then full big band jazz-funk finale: brass shout chorus, slap bass, drums, congas, ending on a clean brass button."
+ }
+]

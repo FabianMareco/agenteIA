@@ -1,0 +1,31 @@
+{
+  "task_id": "ca6d1238-9d6d-4e00-b7be-d0905f4c2c59",
+  "status": "succeeded",
+  "mode": "music",
+  "segments": [
+    {
+      "start": 0,
+      "end": 21,
+      "label": "intro",
+      "prompt": "High energy cinematic jazz-funk groove with syncopated electric bass, acoustic drums, Rhodes, and punchy brass hits, building up to a dramatic rhythmic peak."
+    },
+    {
+      "start": 21,
+      "end": 25,
+      "label": "break",
+      "prompt": "Sudden drop in dynamics with a hush of warm strings and subtle percussion, scoring the theatre curtain reveal."
+    },
+    {
+      "start": 25,
+      "end": 36,
+      "label": "outro",
+      "prompt": "Rapid crescendo pulling all instruments back in for a powerful big band finale, resolving cleanly on a crisp brass button."
+    }
+  ],
+  "variations": [
+    {
+      "prompt": "Sonically driven by a sophisticated big band arrangement featuring syncopated electric bass, tight acoustic drums, Rhodes keys, expressive brass, and subtle Latin percussion. The rhythm maintains high choreographic energy throughout the opening rehearsal montage, dropping momentarily into a spacious cinematic string underscore for the theatrical reveal, before surging into a powerful full-ensemble crescendo that resolves on a clean, impactful brass button."
+    }
+  ],
+  "duration_seconds": 36.5
+}

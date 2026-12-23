@@ -1,0 +1,32 @@
+[
+ {
+  "start": 0,
+  "label": "intro",
+  "prompt": "Instrumental only, no vocals. Theatrical brass-led big band intro: trombone and trumpet stabs, baritone sax riff, walking bass, drums and timbales, dramatic and playful, 112 BPM."
+ },
+ {
+  "start": 5,
+  "label": "verse",
+  "prompt": "Instrumental only, no vocals. Reduced band: bari sax and walking bass with rim clicks, sly and theatrical."
+ },
+ {
+  "start": 10,
+  "label": "chorus",
+  "prompt": "Instrumental only, no vocals. Big brass fanfare hit, then full band stage groove with trombone glissandi and trumpet shakes, timbales fills."
+ },
+ {
+  "start": 16.5,
+  "label": "bridge",
+  "prompt": "Instrumental only, no vocals. Trumpet and trombone call and response over light drums, slowing down in energy."
+ },
+ {
+  "start": 21.5,
+  "label": "break",
+  "prompt": "Instrumental only, no vocals. Stage hush: no drums, sustained low brass chord with soft strings, a single muted trumpet phrase, cymbal swell."
+ },
+ {
+  "start": 26.5,
+  "label": "outro",
+  "prompt": "Instrumental only, no vocals. Drum roll and rising brass glissando crescendo for one second, then Brass shout chorus finale with full big band and timbales, ending on a stinger brass button."
+ }
+]
