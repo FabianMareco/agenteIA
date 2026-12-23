@@ -1,0 +1,96 @@
+{
+  "skills": {
+    "account": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "26bff4c6836453a85b488a00a9f52f5cf161eb214e1b61fad6d82669a49e518c",
+      "skillPath": "account/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "audio-ducking": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "ab9caedeb5f520285b0b7c61379d334575e8f3cb9f214f8e7177dd2ae1bbbaca",
+      "skillPath": "audio-ducking/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "audio-playback": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "69b4d89ca3b00023a80c14ef706b7f11b2659129fb4ecc4f5da4b8e77551a7f2",
+      "skillPath": "audio-playback/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "auto-dubbing": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "4462afaf2b391d82a7416c218e59a52e73868fdd11ef1d1d920dea07646dd9c0",
+      "skillPath": "auto-dubbing/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "proofread": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "c02dffdf753504a95c6d8776e125f876c2d3841474e973e7dcb1825b032a02e7",
+      "skillPath": "proofread/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "setup-api-key": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "a941d058d36d09431d72e7c23b84dfdfd40e6d9093035239417a3809268dfbd1",
+      "skillPath": "setup-api-key/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "task-recovery": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "42533cdd7244bdb63e5dab1cd93e67b6fe7de49aa610ab3e334a64be19a54203",
+      "skillPath": "task-recovery/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "text-to-music": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "16c59cdbd125ad22f42e7d097e935b6e6577f4c85cbca42d526e2da998f2523f",
+      "skillPath": "text-to-music/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "text-to-sfx": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "346f8099eaf3cde09233b1e04f206d50709e301ef03da413d04d2869e5889eb8",
+      "skillPath": "text-to-sfx/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "video-analysis": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "48431c281965b2a197a70aab2add171a8c0f96091bcdd7a27e74390701cb9014",
+      "skillPath": "video-analysis/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "video-to-music": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "f9024717b9720663f4def997b4ff009a643e307c8cfa8d288774b1955770e24c",
+      "skillPath": "video-to-music/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "video-to-sfx": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "7be8e299d20ab3d333dcf1631d98738e22b920af106d6cf6a7697e969b290288",
+      "skillPath": "video-to-sfx/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    },
+    "video-to-sound": {
+      "commit": "d903cb4683da25af6f53bf17eb75f37a546e0123",
+      "computedHash": "2df97dcf21306b1a912847d088d76d0efbe1a7d2cd155e8990b310733cc62d9c",
+      "skillPath": "video-to-sound/SKILL.md",
+      "source": "sonilo-ai/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
