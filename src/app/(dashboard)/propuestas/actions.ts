@@ -13,6 +13,7 @@ import {
   updateProposal,
 } from "@/lib/proposal-service";
 import { runWeeklySummary } from "@/lib/weekly-service";
+import { hasLlmKey, llmKeyName } from "@/lib/llm";
 
 export type ActionResult = { ok: true; id?: string; message?: string } | { ok: false; error: string };
 
@@ -36,7 +37,7 @@ function fail(error: unknown): ActionResult {
 }
 
 function requireKey(): ActionResult | null {
-  return process.env.ANTHROPIC_API_KEY ? null : { ok: false, error: "Falta ANTHROPIC_API_KEY en el servidor." };
+  return hasLlmKey() ? null : { ok: false, error: `Falta ${llmKeyName()} en el servidor.` };
 }
 
 export async function generateProposalAction(diagnosisId: string): Promise<ActionResult> {

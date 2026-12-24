@@ -25,9 +25,10 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
 ## Stack
 - Next.js (App Router) + TypeScript estricto + Tailwind CSS
 - MongoDB Atlas con Mongoose
-- SDK oficial de Anthropic para TypeScript (`@anthropic-ai/sdk`), con tool use.
-  Modelo configurable por variable de entorno `ANTHROPIC_MODEL`
-  (por defecto `claude-sonnet-5-5`).
+- Modelo de IA intercambiable con tool use (`src/lib/llm.ts`), elegido por `LLM_PROVIDER`:
+  Google Gemini por defecto (`GEMINI_API_KEY`, `GEMINI_MODEL`, por defecto `gemini-2.5-flash`,
+  cliente REST en `src/lib/llm-gemini.ts`) o Claude con el SDK oficial `@anthropic-ai/sdk`
+  (`ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, por defecto `claude-sonnet-5-5`).
 - Zod para esquemas y validación
 - Auth.js (NextAuth) con un único usuario administrador para el dashboard
 - Deploy en Vercel; tareas programadas con Vercel Cron
@@ -68,5 +69,5 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
 
 ## Fase actual
 Todas las fases del brief (0 a 5) están implementadas y probadas contra MongoDB con el modelo y las redes simulados.
-Deploy preparado para cualquier plan de Vercel (cron de 15 min por GitHub Actions). Pendiente: deploy en Vercel, probar con la API real de Claude, configurar las apps de Meta/LinkedIn (docs/publicacion.md) y completar
+Deploy preparado para cualquier plan de Vercel (cron de 15 min por GitHub Actions). Los agentes usan Gemini (nivel gratuito) por defecto; Claude queda como opción. Datos iniciales cargables desde el dashboard. Pendiente: deploy en Vercel, probar con la API real de Gemini, configurar las apps de Meta/LinkedIn (docs/publicacion.md) y completar
 docs/caso-de-estudio.md con métricas reales. Actualizar esta línea con cada cambio importante.

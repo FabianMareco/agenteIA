@@ -10,6 +10,7 @@ import type {
 } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { z } from "zod";
 import { logActivity, type LogActivity } from "@/lib/activity";
+import { createGeminiClient } from "@/lib/llm-gemini";
 
 /*
  * Cliente único del modelo.
@@ -20,20 +21,45 @@ import { logActivity, type LogActivity } from "@/lib/activity";
  *   3. Nuestro código ejecuta la herramienta y le devuelve el resultado.
  *   4. Se repite hasta que el modelo usa la herramienta "final" (por ejemplo savePlan).
  *
- * Además: reintentos ante errores de red/límites (los hace el SDK), reintentos cuando el
- * modelo manda datos que no validan con Zod, y registro de tokens en ActivityLog.
+ * Además: reintentos ante errores de red/límites, reintentos cuando el modelo manda datos
+ * que no validan con Zod, y registro de tokens en ActivityLog.
+ *
+ * Proveedor: Google Gemini (GEMINI_API_KEY) o Claude de Anthropic (ANTHROPIC_API_KEY).
+ * Se elige con LLM_PROVIDER; si falta, se usa el que tenga su clave cargada (Gemini primero).
+ * El formato interno de mensajes es el de Claude; llm-gemini.ts lo traduce para Gemini.
  */
 
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
+export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
 
 export type Effort = "low" | "medium" | "high";
+export type LlmProvider = "gemini" | "anthropic";
+
+export function getProvider(): LlmProvider {
+  const value = process.env.LLM_PROVIDER?.trim().toLowerCase();
+  if (value === "gemini" || value === "anthropic") return value;
+  if (process.env.GEMINI_API_KEY?.trim()) return "gemini";
+  if (process.env.ANTHROPIC_API_KEY?.trim()) return "anthropic";
+  return "gemini";
+}
+
+/** true si el proveedor elegido tiene su clave cargada. */
+export function hasLlmKey(): boolean {
+  return getProvider() === "gemini" ? Boolean(process.env.GEMINI_API_KEY?.trim()) : Boolean(process.env.ANTHROPIC_API_KEY?.trim());
+}
+
+/** Nombre de la variable que falta, para los mensajes de error. */
+export function llmKeyName(): string {
+  return getProvider() === "gemini" ? "GEMINI_API_KEY" : "ANTHROPIC_API_KEY";
+}
 
 export function getModel(): string {
+  if (getProvider() === "gemini") return process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
   return process.env.ANTHROPIC_MODEL?.trim() || DEFAULT_MODEL;
 }
 
 export function getEffort(): Effort {
-  const value = process.env.ANTHROPIC_EFFORT?.trim();
+  const value = (process.env.LLM_EFFORT ?? process.env.ANTHROPIC_EFFORT)?.trim();
   return value === "low" || value === "high" ? value : "medium";
 }
 
@@ -43,8 +69,8 @@ function supportsServerFallback(model: string): boolean {
 }
 
 /**
- * Interfaz mínima que necesitamos del modelo. En producción la implementa el SDK de
- * Anthropic; en los tests la reemplazamos por respuestas simuladas (sin gastar API).
+ * Interfaz mínima que necesitamos del modelo. En producción la implementa el cliente de
+ * Gemini o el SDK de Anthropic; en los tests la reemplazamos por respuestas simuladas (sin gastar API).
  */
 export interface LlmClient {
   /** onText recibe cada fragmento de texto a medida que el modelo lo genera (para chats). */
@@ -53,9 +79,17 @@ export interface LlmClient {
 
 let sdkClient: Anthropic | undefined;
 
+/** Cliente del proveedor configurado. */
+export function createLlmClient(): LlmClient {
+  if (getProvider() === "anthropic") return createAnthropicClient();
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) throw new Error("Falta GEMINI_API_KEY en las variables de entorno");
+  return createGeminiClient({ apiKey, getEffort });
+}
+
 export function createAnthropicClient(): LlmClient {
   if (!process.env.ANTHROPIC_API_KEY) {
-    throw new Error("Falta ANTHROPIC_API_KEY en .env.local");
+    throw new Error("Falta ANTHROPIC_API_KEY en las variables de entorno");
   }
   // maxRetries: el SDK reintenta solo los errores transitorios (429, 5xx, conexión).
   sdkClient ??= new Anthropic({ maxRetries: 3 });
@@ -271,7 +305,7 @@ export async function runAgent<R>(options: RunAgentOptions): Promise<RunAgentRes
     maxTokens = 64_000,
     onEvent,
   } = options;
-  const client = options.client ?? createAnthropicClient();
+  const client = options.client ?? createLlmClient();
   const log = options.log ?? logActivity;
   const model = options.model ?? getModel();
 
@@ -390,7 +424,7 @@ export interface ChatTurnResult {
  */
 export async function runChatTurn(options: ChatTurnOptions): Promise<ChatTurnResult> {
   const { agentName, businessId, maxIterations = 5, maxTokens = 4_000, onText, onEvent } = options;
-  const client = options.client ?? createAnthropicClient();
+  const client = options.client ?? createLlmClient();
   const log = options.log ?? logActivity;
   const model = options.model ?? getModel();
   const toolsByName = new Map(options.tools.map((tool) => [tool.name, tool]));

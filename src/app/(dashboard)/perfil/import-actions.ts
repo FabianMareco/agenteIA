@@ -8,6 +8,7 @@ import { logActivity } from "@/lib/activity";
 import { safeFetchText, FetchBlockedError } from "@/lib/web/safe-fetch";
 import { htmlToSummary, type PageSummary } from "@/lib/web/html-to-text";
 import { runProfileImport, type ProfileDraft } from "@/lib/agents/profile-import";
+import { hasLlmKey, llmKeyName } from "@/lib/llm";
 
 export type ImportResult =
   | { ok: true; draft: ProfileDraft; pages: string[]; failed: string[] }
@@ -20,7 +21,7 @@ export async function importProfileAction(rawUrls: string[]): Promise<ImportResu
   await requireAdmin();
   const parsed = urlsSchema.safeParse(rawUrls.filter((u) => u.trim()));
   if (!parsed.success) return { ok: false, error: "Ingresá entre 1 y 3 direcciones." };
-  if (!process.env.ANTHROPIC_API_KEY) return { ok: false, error: "Falta ANTHROPIC_API_KEY en el servidor." };
+  if (!hasLlmKey()) return { ok: false, error: `Falta ${llmKeyName()} en el servidor.` };
 
   const business = await getCurrentBusiness();
   if (!business) return { ok: false, error: "Primero creá el negocio." };

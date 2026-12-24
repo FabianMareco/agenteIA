@@ -92,3 +92,22 @@ Registro corto de por qué el código está como está. Sumá una entrada cada v
   (`DEMO_DAILY_LIMIT`). Los crons ignoran los negocios demo y no se pueden conectar redes.
 - **Sin precios de modelo en el código.** El script de métricas calcula costos solo si cargás los
   precios por variable de entorno, porque cambian.
+
+## Proveedor de IA: Gemini o Claude
+
+- **Gemini por defecto, por costo.** Para arrancar sin pagar la API se usa el nivel gratuito de Google
+  Gemini (`GEMINI_API_KEY`, modelo `GEMINI_MODEL`, por defecto `gemini-2.5-flash`). Claude sigue
+  disponible con `LLM_PROVIDER=anthropic` y `ANTHROPIC_API_KEY`, sin tocar código.
+- **Un solo formato interno.** El ciclo de agentes (`llm.ts`) sigue hablando en el formato de mensajes
+  de Claude; `llm-gemini.ts` lo traduce a la API REST de Gemini (functionCall/functionResponse) y la
+  respuesta de vuelta. Así los agentes, sus herramientas, sus validaciones Zod y sus tests no cambian.
+- **Sin SDK de Google.** Se llama a la API con `fetch` y streaming SSE: una dependencia menos. La
+  clave viaja en el encabezado `x-goog-api-key`, nunca en la URL (no queda en logs).
+- **Firmas de razonamiento.** Gemini exige reenviar la `thoughtSignature` de cada pedido de
+  herramienta en la vuelta siguiente; se guarda en memoria por id durante la ejecución.
+- **Límites del nivel gratuito.** Pocos pedidos por minuto y un tope diario: ante un 429 se reintenta
+  esperando lo que indica Gemini (hasta 60 s). Un plan de 30 días o un chat con mucho tráfico pueden
+  toparse con el límite; en ese caso conviene un modelo más liviano o pasar al nivel pago.
+- **Privacidad.** En el nivel gratuito Google puede usar los pedidos para mejorar sus productos. Los
+  agentes mandan el perfil del negocio y, en el chat, lo que escriben los clientes: si eso es un
+  problema, usar el nivel pago de Gemini o Claude.

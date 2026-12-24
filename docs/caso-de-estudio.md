@@ -32,7 +32,7 @@ en redes, atención de consultas, propuestas y seguimiento de proyectos.
 ## Cómo está construido
 
 - Next.js (App Router) + TypeScript estricto + Tailwind, MongoDB Atlas, Auth.js, Vercel Cron.
-- Claude (API de Anthropic) con herramientas: cada agente devuelve JSON validado con Zod; si algo no
+- Modelo de IA intercambiable (Google Gemini o Claude de Anthropic) con herramientas: cada agente devuelve JSON validado con Zod; si algo no
   cumple las reglas del negocio, el error vuelve al modelo para que corrija.
 - Seguridad: la clave de la API nunca llega al navegador, defensa contra prompt injection en el chat
   (filtro de precios y plazos), tokens de redes cifrados, protección SSRF y límites de uso.

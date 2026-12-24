@@ -13,6 +13,7 @@ import { addDays, diffDays, todayIso, weekStart } from "@/lib/dates";
 import { sendAdminEmail, appUrl } from "@/lib/email";
 import { basicSummary, generateWeeklySummary, hasActivity, type WeeklySnapshot, type WeeklySummaryDraft } from "@/lib/agents/weekly-summary";
 import type { LlmClient } from "@/lib/llm";
+import { hasLlmKey } from "@/lib/llm";
 
 /** Junta los datos de la semana anterior y lo que viene. Solo datos reales de la base. */
 export async function buildSnapshot(businessId: string, businessName: string, today = todayIso()): Promise<WeeklySnapshot> {
@@ -108,7 +109,7 @@ export async function runWeeklySummary(businessId: string, options: { today?: st
   let summary: WeeklySummaryDraft = QUIET_WEEK;
   if (hasActivity(snapshot)) {
     summary = basicSummary(snapshot);
-    if (options.client || process.env.ANTHROPIC_API_KEY) {
+    if (options.client || hasLlmKey()) {
       try {
         summary = (await generateWeeklySummary(businessId, snapshot, { client: options.client })).result;
       } catch (error) {

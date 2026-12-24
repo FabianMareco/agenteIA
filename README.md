@@ -5,7 +5,7 @@ a Medida. Negocio de prueba: Thalía. El brief completo está en [`docs/brief.pd
 y las reglas del proyecto en [`CLAUDE.md`](CLAUDE.md). El agente de Proyectos (Fase 1.5) está
 descrito en [`docs/brief-proyectos.md`](docs/brief-proyectos.md).
 
-**Estado:** todas las fases del brief implementadas (0 a 5). Falta probarlas con la API de Claude y las apps reales de Meta y LinkedIn.
+**Estado:** todas las fases del brief implementadas (0 a 5). Los agentes usan Google Gemini (nivel gratuito) o Claude, según la variable `LLM_PROVIDER`. Falta probarlos con la API real y las apps reales de Meta y LinkedIn.
 
 ## Qué hay hoy
 
@@ -33,7 +33,8 @@ descrito en [`docs/brief-proyectos.md`](docs/brief-proyectos.md).
    ```
 2. Elegí una base MongoDB (ver [Base de datos](#base-de-datos-mongodb)).
 3. Copiá `.env.example` como `.env.local` y completalo:
-   - `ANTHROPIC_API_KEY`: en platform.claude.com → API keys. Poné un límite de gasto mensual.
+   - `GEMINI_API_KEY`: en aistudio.google.com → Get API key (tiene nivel gratuito). Para usar Claude en su
+     lugar, cargá `ANTHROPIC_API_KEY` (platform.claude.com) y `LLM_PROVIDER=anthropic`.
    - `MONGODB_URI`: `mongodb://localhost:27017/copiloto` si usás Docker, o la cadena de Atlas.
    - `AUTH_SECRET`: `npx auth secret` (o `openssl rand -base64 32`).
    - `ADMIN_EMAIL`: tu email.
