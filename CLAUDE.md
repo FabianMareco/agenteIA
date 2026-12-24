@@ -68,5 +68,5 @@ docs/brief-proyectos.md (Fase 1.5). Leelos antes de planificar cada fase.
 
 ## Fase actual
 Todas las fases del brief (0 a 5) están implementadas y probadas contra MongoDB con el modelo y las redes simulados.
-Pendiente: probar con la API real de Claude, configurar las apps de Meta/LinkedIn (docs/publicacion.md) y completar
+Deploy preparado para cualquier plan de Vercel (cron de 15 min por GitHub Actions). Pendiente: deploy en Vercel, probar con la API real de Claude, configurar las apps de Meta/LinkedIn (docs/publicacion.md) y completar
 docs/caso-de-estudio.md con métricas reales. Actualizar esta línea con cada cambio importante.

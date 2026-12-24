@@ -53,12 +53,15 @@ Notas:
 
 ## 3. El cron de publicación
 
-`vercel.json` llama a `/api/cron/publish` cada 15 minutos. **Verificá tu plan de Vercel:** en el plan
-Hobby los crons tienen una frecuencia limitada (y una expresión más frecuente puede hacer fallar el deploy).
-Opciones si estás en Hobby:
-- Pasar a Pro, o
-- Sacar esa línea de `vercel.json` y llamar al endpoint desde un servicio externo de cron cada 15 minutos
-  con el encabezado `Authorization: Bearer <CRON_SECRET>`.
+El cron de publicación tiene dos partes, para que funcione en cualquier plan de Vercel:
+- `vercel.json` llama a `/api/cron/publish` una vez por día. El plan Hobby solo permite crons diarios;
+  una frecuencia mayor hace fallar el deploy.
+- `.github/workflows/publish-cron.yml` (GitHub Actions) lo llama cada 15 minutos. Para activarlo, cargá
+  dos secretos en GitHub → el repositorio → Settings → Secrets and variables → Actions:
+  `APP_URL` (por ejemplo `https://tu-proyecto.vercel.app`) y `CRON_SECRET` (el mismo valor que en Vercel).
+  Sin esos secretos el workflow no hace nada. GitHub puede demorar algunos minutos los crons.
+
+Si tenés Vercel Pro, podés poner `*/15 * * * *` en `vercel.json` y borrar el workflow.
 
 ## 4. Cómo se usa
 
