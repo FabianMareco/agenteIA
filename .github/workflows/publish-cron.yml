@@ -1,0 +1,27 @@
+# Llama al cron de publicación cada 15 minutos.
+# Sirve en cualquier plan de Vercel (Hobby solo permite crons diarios).
+# Necesita dos secretos del repositorio: APP_URL y CRON_SECRET.
+name: Publicación programada
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Llamar a /api/cron/publish
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Faltan los secretos APP_URL o CRON_SECRET; no se hace nada."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 290 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "${APP_URL%/}/api/cron/publish"
