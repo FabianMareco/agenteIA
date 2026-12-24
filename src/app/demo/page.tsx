@@ -18,7 +18,7 @@ export default async function DemoHome() {
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Ver como…</h2>
         {businesses.length === 0 ? (
-          <p className="card text-sm text-slate-500">La demo todavía no tiene datos. Corré <code>npm run seed:demo</code>.</p>
+          <p className="card text-sm text-slate-500">La demo todavía no tiene datos.</p>
         ) : (
           <div className="grid gap-4 md:grid-cols-3">
             {businesses.map((b) => (
